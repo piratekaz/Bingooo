@@ -26,7 +26,7 @@ if(showResults){
   $('resultMessage').textContent=player.finish_rank?'Your finishing position: '+me+'.':twoPlayerLoss?' '+firstWinner.display_name+' won the game.':room.status==='finished'?'You did not complete all five lines.':'';
   $('resultList').innerHTML=ranked.map(p=>'<div class="result-row"><span>'+p.finish_rank+'. '+esc(p.display_name)+'</span><strong class="result-place">'+(p.finish_rank===1?'WINNER':p.finish_rank===2?'2ND PLACE':p.finish_rank+'TH PLACE')+'</strong></div>').join('')+(room.status==='finished'?players.filter(p=>p.finish_rank==null).map(p=>'<div class="result-row"><span>'+esc(p.display_name)+'</span><strong class="result-loss">LOSS</strong></div>').join(''):'');
   if(room.status==='finished'){
-    $('resultMessage').textContent='The match is complete. The host can start a fresh game for everyone.';
+    $('resultMessage').textContent=player.is_host?'The match is complete. Start a fresh game for everyone.':'Waiting for the host to start a new game.';
     $('resultList').innerHTML+='<div class="notice" style="margin-top:12px">All players will move together to a new room with a different code when the host starts the next game.</div>';
     $('continueGame').classList.add('hidden');
     $('restartGame').classList.remove('hidden');
