@@ -8,16 +8,28 @@ $('bingoHome').onclick=showHome;
 $('openBingo').onclick=()=>{$('homePage').classList.add('hidden');$('siteHero').classList.add('hidden');$('seoIntro').classList.add('hidden');$('setup').classList.remove('hidden');$('name').focus();};
 $('openXox').onclick=()=>{$('homePage').classList.add('hidden');$('siteHero').classList.add('hidden');$('seoIntro').classList.add('hidden');$('xoxPage').classList.remove('hidden');renderXox();};
 $('xoxHome').onclick=showHome;
-let xoxCells=Array(9).fill(''),xoxTurn='X',xoxDone=false;
-const xoxWins=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
-function renderXox(){
- const winner=xoxWins.find(line=>line.every(i=>xoxCells[i]&&xoxCells[i]===xoxCells[line[0]]));
- xoxDone=!!winner||xoxCells.every(Boolean);
- $('xoxStatus').textContent=winner?xoxCells[winner[0]]+' wins!':xoxCells.every(Boolean)?'It’s a draw.':' '+xoxTurn+'’s turn';
+let xoxRoom=null,xoxPlayer=null,xoxToken=null,xoxPoll=null,xoxBusy=false;
+const xoxSay=(message)=>{$('xoxStatus').textContent=message;};
+function renderXox(data){
+ if(data){xoxRoom=data.room;xoxPlayer=data.player;xoxRoom.players=data.players||xoxRoom.players||[];}
+ if(!xoxRoom||!xoxPlayer)return;
+ $('xoxLobby').classList.remove('hidden');$('xoxRoomCode').textContent=xoxRoom.code;
+ $('xoxPlayers').innerHTML=(xoxRoom.players||[]).map(p=>'<div class="person"><span>'+esc(p.display_name)+'</span><span class="tag">'+p.mark+(p.mark===xoxPlayer.mark?' · YOU':'')+'</span></div>').join('');
+ const board=Array.isArray(xoxRoom.board)?xoxRoom.board:Array(9).fill('');const winner=xoxRoom.winner;
+ xoxSay(xoxRoom.status==='waiting'?'Waiting for another player to join…':winner==='DRAW'?'It’s a draw!':winner?winner+' wins!':xoxRoom.current_turn===xoxPlayer.mark?'Your turn ('+xoxPlayer.mark+')':'Waiting for '+xoxRoom.current_turn+'…');
  $('xoxBoard').innerHTML='';
- xoxCells.forEach((value,i)=>{const cell=document.createElement('button');cell.type='button';cell.className='xox-cell '+value.toLowerCase();cell.textContent=value;cell.disabled=!!value||xoxDone;cell.setAttribute('aria-label','Cell '+(i+1)+(value?', '+value:' empty'));cell.onclick=()=>{if(xoxDone||xoxCells[i])return;xoxCells[i]=xoxTurn;xoxTurn=xoxTurn==='X'?'O':'X';renderXox()};$('xoxBoard').appendChild(cell)});
+ board.forEach((value,i)=>{const cell=document.createElement('button');cell.type='button';cell.className='xox-cell '+String(value||'').toLowerCase();cell.textContent=value;cell.disabled=!!value||xoxRoom.status!=='playing'||xoxRoom.current_turn!==xoxPlayer.mark||xoxBusy;cell.setAttribute('aria-label','Cell '+(i+1)+(value?', '+value:' empty'));cell.onclick=()=>playXoxMove(i);$('xoxBoard').appendChild(cell)});
+ $('xoxReset').classList.toggle('hidden',xoxRoom.status!=='finished'||!xoxPlayer.is_host);
 }
-$('xoxReset').onclick=()=>{xoxCells=Array(9).fill('');xoxTurn='X';xoxDone=false;renderXox();};
+async function xoxSnapshot(){if(!xoxRoom||!xoxToken)return;try{const data=await call('xox_snapshot',{p_code:xoxRoom.code,p_player_token:xoxToken});renderXox(data)}catch(e){xoxSay(e.message||'Could not sync room.')}}
+async function playXoxMove(index){if(xoxBusy||!xoxRoom||!xoxPlayer)return;xoxBusy=true;try{const data=await call('xox_move',{p_code:xoxRoom.code,p_player_token:xoxToken,p_cell:index});renderXox(data)}catch(e){xoxSay(e.message||'Move failed.');await xoxSnapshot()}finally{xoxBusy=false;renderXox()}}
+function startXoxPolling(){if(xoxPoll)clearInterval(xoxPoll);xoxPoll=setInterval(()=>{if(document.visibilityState==='visible'&&xoxRoom)xoxSnapshot()},1200)}
+async function createXoxRoom(){if(xoxBusy)return;const name=$('xoxName').value.trim();if(!name)return xoxSay('Enter your name first.');xoxBusy=true;try{xoxToken=token();const code=newRoomCode();const data=await call('xox_create_room',{p_code:code,p_name:name,p_player_token:xoxToken,p_host_token:token()});localStorage.setItem('bingooo-xox-session',JSON.stringify({code,playerToken:xoxToken,name}));renderXox(data);startXoxPolling();xoxSay('Room created. Share the code and wait for a player.')}catch(e){xoxSay(e.message||'Could not create XOX room.')}finally{xoxBusy=false}}
+async function joinXoxRoom(){if(xoxBusy)return;const name=$('xoxName').value.trim(),code=$('xoxCode').value.trim().toUpperCase();if(!name)return xoxSay('Enter your name first.');if(code.length!==6)return xoxSay('Enter a valid 6-character room code.');xoxBusy=true;try{xoxToken=token();const data=await call('xox_join_room',{p_code:code,p_name:name,p_player_token:xoxToken});localStorage.setItem('bingooo-xox-session',JSON.stringify({code,playerToken:xoxToken,name}));renderXox(data);startXoxPolling()}catch(e){xoxSay(e.message||'Could not join XOX room.')}finally{xoxBusy=false}}
+$('xoxCreate').onclick=createXoxRoom;$('xoxJoin').onclick=joinXoxRoom;
+$('xoxReset').onclick=async()=>{if(!xoxRoom||!xoxPlayer?.is_host||xoxBusy)return;xoxBusy=true;try{renderXox(await call('xox_restart',{p_code:xoxRoom.code,p_player_token:xoxToken}))}catch(e){xoxSay(e.message||'Could not restart game.')}finally{xoxBusy=false}};
+$('xoxExit').onclick=async()=>{if(!xoxRoom||!xoxToken)return;try{await call('xox_exit',{p_code:xoxRoom.code,p_player_token:xoxToken})}catch(e){}if(xoxPoll)clearInterval(xoxPoll);xoxPoll=null;xoxRoom=null;xoxPlayer=null;xoxToken=null;localStorage.removeItem('bingooo-xox-session');$('xoxLobby').classList.add('hidden');xoxSay('You left the room.')};
+
 
 let room=null,player=null,hostToken=null,playerToken=null,channel=null,roomPollTimer=null,players=[],busy=false,customizing=false,swapIndex=null,fillMode=false,fillCard=[],resultDismissed=false;
 const say=(m,err=false)=>{$('status').textContent=m;$('status').className='status'+(err?' error':'')};
