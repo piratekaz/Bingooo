@@ -56,9 +56,21 @@
 <section id="xoxPage" class="card xox-wrap hidden">
   <button class="btn back-home" id="xoxHome">← All games</button>
   <div class="cardhead"><div><h2>Tic-Tac-Toe</h2><span class="muted">Two players · Same device</span></div><span class="home-tag">XOX</span></div>
-  <div class="xox-status" id="xoxStatus">X's turn</div>
-  <div class="xox-board" id="xoxBoard" aria-label="Tic-Tac-Toe board"></div>
-  <div class="actions" style="justify-content:center"><button class="btn primary" id="xoxReset">Play again</button></div>
+  <div class="field"><label for="xoxName">Your name</label><input id="xoxName" maxlength="24" placeholder="Enter your name" autocomplete="nickname"></div>
+  <div class="actions"><button class="btn primary" id="xoxCreate">Create room</button></div>
+  <div class="divider">OR JOIN A ROOM</div>
+  <div class="field"><label for="xoxCode">Room code</label><input id="xoxCode" maxlength="6" placeholder="6-character code" autocapitalize="characters"></div>
+  <button class="btn full" id="xoxJoin">Join room</button>
+  <div id="xoxLobby" class="hidden">
+    <div class="notice">Room code: <strong id="xoxRoomCode"></strong> · Share this code with your opponent.</div>
+    <div class="roster" id="xoxPlayers"></div>
+    <div class="xox-status" id="xoxStatus">Waiting for opponent…</div>
+    <div class="xox-board" id="xoxBoard" aria-label="Tic-Tac-Toe board"></div>
+    <div class="actions" style="justify-content:center">
+      <button class="btn primary hidden" id="xoxReset">Play again</button>
+      <button class="btn" id="xoxExit">Exit room</button>
+    </div>
+  </div>
 </section>
 
 <section id="setup" class="card setup hidden">
