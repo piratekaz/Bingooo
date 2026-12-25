@@ -1,7 +1,7 @@
 
 import { $ } from './config.js';
 import { rpc as call } from './api.js';
-import { shuffle, token, newRoomCode, completedLines, lineCount, esc } from './src/game-logic.js';
+import { shuffle, token, newRoomCode, completedLines, lineCount, esc } from './game-logic.js';
 let room=null,player=null,hostToken=null,playerToken=null,channel=null,roomPollTimer=null,players=[],busy=false,customizing=false,swapIndex=null,fillMode=false,fillCard=[],resultDismissed=false;
 const say=(m,err=false)=>{$('status').textContent=m;$('status').className='status'+(err?' error':'')};
 
