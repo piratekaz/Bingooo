@@ -1,9 +1,10 @@
 
-import { db, $ } from './src/config.js';
+import { $ } from './config.js';
+import { rpc as call } from './api.js';
 import { shuffle, token, newRoomCode, completedLines, lineCount, esc } from './src/game-logic.js';
 let room=null,player=null,hostToken=null,playerToken=null,channel=null,roomPollTimer=null,players=[],busy=false,customizing=false,swapIndex=null,fillMode=false,fillCard=[],resultDismissed=false;
 const say=(m,err=false)=>{$('status').textContent=m;$('status').className='status'+(err?' error':'')};
-const call=async(fn,args)=>{const {data,error}=await db.rpc(fn,args);if(error)throw error;return data};
+
 function loadFillDraft(){if(!room?.id||!player?.id)return false;if(room.status!=='lobby'||player.card_ready){fillCard=[];fillMode=false;return false;}fillCard=Array(25).fill(null);fillMode=true;const raw=localStorage.getItem('bingooo-fill-'+room.id+'-'+player.id);if(!raw)return false;try{const parsed=JSON.parse(raw);if(Array.isArray(parsed)&&parsed.length===25&&parsed.every(x=>x===null||(Number.isInteger(x)&&x>=1&&x<=25))){fillCard=parsed;return true}}catch{}return false}
 async function enter(data){room=data.room;player=data.player;playerToken=player.player_token;hostToken=player.is_host?room.host_token:null;loadFillDraft();localStorage.setItem('bingooo-session',JSON.stringify({roomId:room.id,playerId:player.id,playerToken,hostToken}));localStorage.setItem('bingooo-display-name',player.display_name||'');$('name').value=player.display_name||''; // Host token is intentionally returned only to room creator by create RPC.
 $('setup').classList.add('hidden');$('game').classList.remove('hidden');$('codeText').textContent=room.code;await refresh();subscribe();say('Connected to room '+room.code)}
