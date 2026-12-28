@@ -30,28 +30,72 @@
 </section>
 
 <style>
-.home-page{max-width:900px;margin:0 auto 24px}.home-heading{padding:28px 4px 20px}.home-eyebrow{font-size:10px;letter-spacing:.18em;font-weight:900;color:#087eb8}.home-heading h1{font-size:clamp(34px,7vw,58px);line-height:1.02;letter-spacing:-.06em;margin:9px 0}.home-heading p{color:var(--muted);max-width:520px;margin:0}.game-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.game-tile{position:relative;overflow:hidden;display:flex;flex-direction:column;min-height:245px;padding:22px;border:1px solid #e0edf2;border-radius:22px;background:#fff;box-shadow:0 12px 35px #0a52700c}.game-tile.bingo-tile{background:linear-gradient(145deg,#087eb8,#07527d);color:#fff;border-color:#087eb8}.game-tile.xox-tile{background:linear-gradient(145deg,#f8fcff,#eaf6fb)}.game-symbol{font-size:42px;font-weight:950;letter-spacing:-.08em;line-height:1}.game-tile h2{font-size:24px;letter-spacing:-.04em;margin:20px 0 5px}.game-tile p{font-size:13px;opacity:.78;margin:0 0 20px;max-width:310px}.game-tile .btn{margin-top:auto;align-self:flex-start}.bingo-tile .btn{background:var(--accent);border-color:var(--accent)}.home-topline{display:flex;align-items:center;justify-content:space-between;gap:10px}.home-tag{font-size:10px;font-weight:900;letter-spacing:.1em;padding:7px 10px;border-radius:99px;background:#eaf5fa;color:#087eb8}.xox-board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;width:min(100%,360px);margin:22px auto}.xox-cell{aspect-ratio:1;border:1px solid var(--line);border-radius:17px;background:#f1f8fb;color:#087eb8;font-size:clamp(36px,10vw,58px);font-weight:950;cursor:pointer}.xox-cell:disabled{cursor:default}.xox-cell.x{color:#087eb8}.xox-cell.o{color:#159c70}.xox-wrap{max-width:520px;margin:0 auto}.xox-status{text-align:center;font-weight:850;font-size:16px;margin:12px}.back-home{margin-bottom:14px}@media(max-width:600px){.game-list{grid-template-columns:1fr}.game-tile{min-height:205px;padding:19px}.home-heading{padding-top:20px}}
+.home-page{max-width:980px;margin:0 auto 34px}
+.home-heading{padding:30px 4px 22px}
+.home-topline{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.home-eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:10px;letter-spacing:.2em;font-weight:950;color:#087eb8}
+.home-eyebrow:before{content:"";width:7px;height:7px;border-radius:50%;background:#a8e92d;box-shadow:0 0 0 4px #a8e92d2b}
+.home-tag{font-size:10px;font-weight:900;letter-spacing:.1em;padding:7px 11px;border-radius:99px;background:#eaf5fa;color:#087eb8}
+.home-heading h2{font-size:clamp(30px,5.8vw,46px);line-height:1.02;letter-spacing:-.06em;margin:13px 0 8px;color:#132d3b}
+.home-heading p{color:#71818b;max-width:520px;margin:0;font-size:14px}
+.game-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.game-tile{position:relative;isolation:isolate;overflow:hidden;display:flex;flex-direction:column;min-height:330px;padding:25px;border:1px solid #e0edf2;border-radius:25px;background:#fff;box-shadow:0 16px 45px #0a52700c;transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+.game-tile:hover{transform:translateY(-4px);box-shadow:0 22px 48px #0a527018;border-color:#c7e3ed}
+.game-tile:before{content:"";position:absolute;z-index:-1;width:230px;height:230px;right:-80px;top:-105px;border-radius:50%;background:#ffffff16}
+.game-tile.bingo-tile{background:linear-gradient(145deg,#087eb8 0%,#07527d 100%);color:#fff;border-color:#087eb8}
+.game-tile.xox-tile{background:linear-gradient(145deg,#f9fdff 0%,#eaf6fb 100%);color:#152b37}
+.game-tile-top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.game-number{font-size:10px;font-weight:900;letter-spacing:.14em;opacity:.72}
+.game-status{padding:6px 9px;border-radius:99px;background:#ffffff20;font-size:9px;font-weight:900;letter-spacing:.1em}
+.xox-tile .game-status{background:#dceef5;color:#087eb8}
+.game-art{height:116px;display:flex;align-items:center;justify-content:center;margin:8px 0 10px}
+.bingo-preview{display:grid;grid-template-columns:repeat(5,34px);gap:5px;transform:rotate(-5deg);padding:12px;border:1px solid #ffffff42;border-radius:17px;background:#ffffff18;box-shadow:0 14px 30px #003b5d30}
+.bingo-preview span{display:grid;place-items:center;width:34px;height:34px;border-radius:9px;background:#ffffffed;color:#087eb8;font-size:11px;font-weight:950}
+.bingo-preview span:nth-child(4n+1){background:#c9ff63;color:#31570a}
+.xox-preview{display:grid;grid-template-columns:repeat(3,48px);gap:7px;transform:rotate(5deg);padding:11px;border:1px solid #d5e8ef;border-radius:17px;background:#ffffffbd;box-shadow:0 14px 30px #164b6012}
+.xox-preview span{display:grid;place-items:center;width:48px;height:48px;border-radius:10px;background:#edf7fb;color:#087eb8;font-size:26px;font-weight:950}
+.xox-preview span:nth-child(2),.xox-preview span:nth-child(5){color:#159c70}
+.game-tile h3{font-size:25px;letter-spacing:-.045em;margin:7px 0 6px}
+.game-tile p{font-size:13px;line-height:1.65;opacity:.78;margin:0 0 22px;max-width:340px}
+.game-tile .btn{margin-top:auto;align-self:flex-start;min-width:145px;padding:12px 17px}
+.bingo-tile .btn{background:#baff35;border-color:#baff35;color:#17210b}
+.xox-tile .btn{background:#087eb8;border-color:#087eb8;color:white}
+.game-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px;font-size:10px;font-weight:750;opacity:.72}
+.game-meta span{padding:5px 8px;border:1px solid currentColor;border-radius:8px}
+.home-footnote{display:flex;align-items:center;justify-content:center;gap:8px;margin:18px 0 0;color:#82939b;font-size:11px}
+.home-footnote:before{content:"";width:5px;height:5px;border-radius:50%;background:#a8e92d}
+.xox-board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;width:min(100%,360px);margin:22px auto}
+.xox-cell{aspect-ratio:1;border:1px solid var(--line);border-radius:17px;background:#f1f8fb;color:#087eb8;font-size:clamp(36px,10vw,58px);font-weight:950;cursor:pointer}
+.xox-cell:disabled{cursor:default}.xox-cell.x{color:#087eb8}.xox-cell.o{color:#159c70}
+.xox-wrap{max-width:520px;margin:0 auto}.xox-status{text-align:center;font-weight:850;font-size:16px;margin:12px}.back-home{margin-bottom:14px}
+@media(max-width:600px){.game-list{grid-template-columns:1fr;gap:12px}.game-tile{min-height:300px;padding:21px}.home-heading{padding:22px 3px 18px}.home-heading h2{font-size:34px}.game-art{height:105px}.bingo-preview{grid-template-columns:repeat(5,30px);gap:4px}.bingo-preview span{width:30px;height:30px}.xox-preview{grid-template-columns:repeat(3,43px);gap:6px}.xox-preview span{width:43px;height:43px}}
+@media(prefers-reduced-motion:reduce){.game-tile{transition:none}.game-tile:hover{transform:none}}
 </style>
-<section id="homePage" class="home-page">
+<section id="homePage" class="home-page" aria-label="Choose a game">
   <div class="home-heading">
-    <div class="home-topline"><span class="home-eyebrow">BINGOO ARCADE</span><span class="home-tag">2 GAMES AVAILABLE</span></div>
-    <h1>Pick a game.<br>Make your move.</h1>
-    <p>Quick games, friendly competition. Choose what you want to play.</p>
+    <div class="home-topline"><span class="home-eyebrow">THE BINGOO ARCADE</span><span class="home-tag">2 GAMES · FREE TO PLAY</span></div>
+    <h2>What are we playing today?</h2>
+    <p>Pick a game, invite your people, and let the friendly competition begin.</p>
   </div>
   <div class="game-list">
     <article class="game-tile bingo-tile">
-      <div class="game-symbol">B I N G O</div>
-      <h2>Bingo</h2>
-      <p>Play live with 2–5 friends. Fill your card, take turns calling numbers and race to five lines.</p>
-      <button class="btn" id="openBingo">Play Bingo ↗</button>
+      <div class="game-tile-top"><span class="game-number">01 / MULTIPLAYER</span><span class="game-status">LIVE ROOMS</span></div>
+      <div class="game-art" aria-hidden="true"><div class="bingo-preview"><span>B</span><span>I</span><span>N</span><span>G</span><span>O</span><span>7</span><span>12</span><span>4</span><span>19</span><span>2</span><span>21</span><span>8</span><span>15</span><span>3</span><span>24</span></div></div>
+      <h3>Bingo</h3>
+      <p>Bring 2–5 friends into one room. Build your 5×5 card, call numbers in turns, and race to complete five lines.</p>
+      <button class="btn" id="openBingo" type="button">Play Bingo <span aria-hidden="true">↗</span></button>
+      <div class="game-meta"><span>2–5 players</span><span>Private room</span><span>Real-time</span></div>
     </article>
     <article class="game-tile xox-tile">
-      <div class="game-symbol">X / O</div>
-      <h2>Tic-Tac-Toe</h2>
-      <p>Play online with a friend using a room code. Take turns and get three in a row.</p>
-      <button class="btn primary" id="openXox">Play XOX ↗</button>
+      <div class="game-tile-top"><span class="game-number">02 / HEAD TO HEAD</span><span class="game-status">2 PLAYERS</span></div>
+      <div class="game-art" aria-hidden="true"><div class="xox-preview"><span>X</span><span>O</span><span></span><span></span><span>X</span><span></span><span>O</span><span></span><span>X</span></div></div>
+      <h3>Tic-Tac-Toe</h3>
+      <p>A quick one-on-one match. Create a room, share the code with a friend, and get three marks in a row to win.</p>
+      <button class="btn" id="openXox" type="button">Play Tic-Tac-Toe <span aria-hidden="true">↗</span></button>
+      <div class="game-meta"><span>2 players</span><span>Private room</span><span>Quick match</span></div>
     </article>
   </div>
+  <p class="home-footnote">No downloads. Just open a room and play.</p>
 </section>
 <section id="xoxPage" class="card xox-wrap hidden">
   <button class="btn back-home" id="xoxHome">← All games</button>
