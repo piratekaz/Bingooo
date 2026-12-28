@@ -13,7 +13,7 @@ const xoxSay=(message)=>{$('xoxStatus').textContent=message;};
 function renderXox(data){
  if(data){xoxRoom=data.room;xoxPlayer=data.player;xoxRoom.players=data.players||xoxRoom.players||[];}
  if(!xoxRoom||!xoxPlayer)return;
- $('xoxLobby').classList.remove('hidden');$('xoxRoomCode').textContent=xoxRoom.code;
+ $('xoxSetup').classList.add('hidden');$('xoxLobby').classList.remove('hidden');$('xoxRoomCode').textContent=xoxRoom.code;
  $('xoxPlayers').innerHTML=(xoxRoom.players||[]).map(p=>'<div class="person"><span>'+esc(p.display_name)+'</span><span class="tag">'+p.mark+(p.mark===xoxPlayer.mark?' · YOU':'')+'</span></div>').join('');
  const board=Array.isArray(xoxRoom.board)?xoxRoom.board:Array(9).fill('');const winner=xoxRoom.winner;
  xoxSay(xoxRoom.status==='waiting'?'Waiting for another player to join…':winner==='DRAW'?'It’s a draw!':winner?winner+' wins!':xoxRoom.current_turn===xoxPlayer.mark?'Your turn ('+xoxPlayer.mark+')':'Waiting for '+xoxRoom.current_turn+'…');
@@ -29,7 +29,7 @@ async function createXoxRoom(){if(xoxBusy)return;const name=$('xoxName').value.t
 async function joinXoxRoom(){if(xoxBusy)return;const name=$('xoxName').value.trim(),code=$('xoxCode').value.trim().toUpperCase();if(!name)return xoxSay('Enter your name first.');if(code.length!==6)return xoxSay('Enter a valid 6-character room code.');xoxBusy=true;try{xoxToken=token();const data=await call('xox_join_room',{p_code:code,p_name:name,p_player_token:xoxToken});localStorage.setItem('bingooo-xox-session',JSON.stringify({code,playerToken:xoxToken,name}));renderXox(data);startXoxPolling()}catch(e){xoxSay(e.message||'Could not join XOX room.')}finally{xoxBusy=false}}
 $('xoxCreate').onclick=createXoxRoom;$('xoxJoin').onclick=joinXoxRoom;
 $('xoxReset').onclick=async()=>{if(!xoxRoom||!xoxPlayer?.is_host||xoxBusy)return;xoxBusy=true;try{renderXox(await call('xox_restart',{p_code:xoxRoom.code,p_player_token:xoxToken}))}catch(e){xoxSay(e.message||'Could not restart game.')}finally{xoxBusy=false}};
-$('xoxExit').onclick=async()=>{if(!xoxRoom||!xoxToken)return;try{await call('xox_exit',{p_code:xoxRoom.code,p_player_token:xoxToken})}catch(e){}if(xoxPoll)clearInterval(xoxPoll);xoxPoll=null;xoxRoom=null;xoxPlayer=null;xoxToken=null;localStorage.removeItem('bingooo-xox-session');$('xoxLobby').classList.add('hidden');xoxSay('You left the room.')};
+$('xoxExit').onclick=async()=>{if(!xoxRoom||!xoxToken)return;try{await call('xox_exit',{p_code:xoxRoom.code,p_player_token:xoxToken})}catch(e){}if(xoxPoll)clearInterval(xoxPoll);xoxPoll=null;xoxRoom=null;xoxPlayer=null;xoxToken=null;localStorage.removeItem('bingooo-xox-session');$('xoxLobby').classList.add('hidden');$('xoxSetup').classList.remove('hidden');xoxSay('You left the room.')};
 
 
 let room=null,player=null,hostToken=null,playerToken=null,channel=null,roomPollTimer=null,players=[],busy=false,customizing=false,swapIndex=null,fillMode=false,fillCard=[],resultDismissed=false;
