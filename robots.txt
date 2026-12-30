@@ -1,4 +1,0 @@
-User-agent: *
-Allow: /
-
-Sitemap: https://bingooo-delta.vercel.app/sitemap.xml
