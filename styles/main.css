@@ -175,3 +175,130 @@ body.booting .hero,body.booting #setup,body.booting .bottom{display:none}body.bo
 @media(prefers-reduced-motion:reduce){
  #game .cell{transition:none}
 }
+
+
+/* [ARCADE + OTHER GAMES POLISH] Consistent layouts and responsive controls. */
+#homePage.home-page{max-width:1040px;margin:0 auto 42px}
+#homePage .home-heading{padding:34px 5px 24px}
+#homePage .home-topline{align-items:center}
+#homePage .home-eyebrow{font-size:10px;letter-spacing:.18em}
+#homePage .home-tag{white-space:nowrap}
+#homePage .home-heading h2{font-size:clamp(34px,5vw,52px);margin:16px 0 10px;letter-spacing:-.065em}
+#homePage .home-heading p{font-size:14px;line-height:1.7}
+#homePage .game-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;align-items:stretch}
+#homePage .game-tile{min-width:0;min-height:365px;padding:21px;border-radius:23px;box-shadow:0 14px 38px #0a527010}
+#homePage .game-tile:hover{transform:translateY(-3px);box-shadow:0 20px 42px #0a527018}
+#homePage .game-tile-top{min-height:27px}
+#homePage .game-number{font-size:9px;letter-spacing:.12em}
+#homePage .game-status{font-size:8px;letter-spacing:.08em}
+#homePage .game-art{height:116px;margin:12px 0 13px}
+#homePage .game-tile h3{font-size:23px;line-height:1.15;margin:4px 0 9px}
+#homePage .game-tile p{font-size:12px;line-height:1.7;max-width:none;margin:0 0 19px}
+#homePage .game-tile .btn{width:100%;min-height:44px;display:flex;align-items:center;justify-content:center;gap:10px;border-radius:13px;font-size:12px}
+#homePage .game-meta{gap:6px;margin-top:13px;font-size:9px}
+#homePage .game-meta span{padding:5px 7px;border-radius:7px}
+#homePage .chain-tile{background:linear-gradient(145deg,#142b40,#244e72);border-color:#244e72}
+#homePage .chain-tile .btn{background:#baff35;border-color:#baff35;color:#17210b}
+#homePage .xox-tile .btn{background:#087eb8;border-color:#087eb8;color:#fff}
+#homePage .home-footnote{margin-top:22px}
+#homePage .game-tile:focus-within{outline:3px solid #087eb8;outline-offset:3px}
+.hero{min-height:310px;padding:60px 20px 54px}
+.top{padding:13px 19px}
+.top .brand{font-size:15px}
+.pill{font-size:9px;letter-spacing:.12em}
+
+/* Shared room setup cards. */
+#setup,#xoxPage,#chainPage{max-width:760px;margin:0 auto}
+#setup,#xoxPage,#chainPage{padding:clamp(16px,3vw,26px);border-radius:24px}
+#setup .back-home,#xoxPage .back-home,#chainPage .back-home{min-height:40px;padding:9px 14px;margin-bottom:17px}
+#setup .cardhead,#xoxPage .cardhead,#chainPage .cardhead{align-items:center;margin-bottom:20px}
+#setup .cardhead h2,#xoxPage .cardhead h2,#chainPage .cardhead h2{font-size:clamp(21px,3vw,27px);letter-spacing:-.05em}
+#setup .field,#xoxPage .field,#chainPage .field{gap:8px;margin:14px 0}
+#setup .field label,#xoxPage .field label,#chainPage .field label{font-size:12px;font-weight:750;color:#526b77}
+#setup input,#xoxPage input,#chainPage input{min-height:49px;padding:13px 15px;border-radius:14px;background:#f8fbfd;font-size:14px}
+#setup>.btn,#xoxPage .btn,#chainPage .btn{min-height:44px;border-radius:13px}
+#setup>.btn.full,#xoxPage #xoxJoin,#chainPage #chainJoin{margin-top:3px}
+#setup .divider,#xoxPage .divider,#chainPage .divider{margin:21px 0}
+#setup .notice,#xoxPage .notice,#chainPage .notice{line-height:1.65;margin-top:17px}
+#setup .btn.primary,#xoxPage .btn.primary,#chainPage .btn.primary{box-shadow:0 5px 14px #a5d92b28}
+
+/* XOX room and board. */
+#xoxPage.xox-wrap{max-width:620px;background:linear-gradient(180deg,#fff,#fbfdfe)}
+#xoxPage #xoxLobby>.notice{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 15px}
+#xoxPage #xoxLobby>.actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:10px 0 15px}
+#xoxPage #xoxLobby>.actions .btn{width:100%;padding:10px 9px}
+#xoxPage .roster{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:14px 0}
+#xoxPage .person{min-width:0;padding:10px 11px;border-radius:12px}
+#xoxPage .xox-status{margin:15px 0;padding:13px 15px;border:1px solid #d9eaf2;border-radius:14px;background:#eff8fc;color:#1b5069;font-size:14px;line-height:1.5}
+#xoxPage .xox-board{width:min(100%,390px);gap:10px;margin:17px auto 20px;padding:10px;border-radius:22px;background:#eaf4f8;border:1px solid #dceaf0}
+#xoxPage .xox-cell{min-width:0;border:1px solid #d5e6ed;border-radius:15px;background:linear-gradient(145deg,#fff,#f4fafc);box-shadow:0 4px 10px #164b600d;transition:transform .14s ease,background .14s ease}
+#xoxPage .xox-cell:not(:disabled):active{transform:scale(.95)}
+#xoxPage .xox-cell.x{background:#eaf6ff;border-color:#b9dff2}
+#xoxPage .xox-cell.o{background:#eafaf2;border-color:#bce9d0}
+#xoxPage #xoxLobby>.actions:last-child{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}
+#xoxPage #xoxLobby>.actions:last-child .btn{min-height:45px}
+#xoxPage .btn:focus-visible,#xoxPage .xox-cell:focus-visible{outline:3px solid #087eb8;outline-offset:3px}
+
+/* Chain Reaction setup, room controls, player turn and board. */
+#chainPage.chain-wrap{max-width:900px;background:linear-gradient(180deg,#fff,#fbfdfe)}
+#chainPage #chainLobby>.notice{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#chainPage .chain-room-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:11px 0 15px}
+#chainPage .chain-room-actions .btn{min-height:42px;padding:10px 12px;border-radius:12px}
+#chainPage #chainExit{background:#fff5f5;border-color:#f1cbd0;color:#b43b4d}
+#chainPage .chain-meta{margin:14px 0 9px;padding:10px 12px;border-radius:12px;background:#f5fafc}
+#chainPage .chain-players{grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:8px;margin:10px 0}
+#chainPage .chain-player{min-height:52px;padding:10px 12px;border-radius:13px}
+#chainPage .chain-player.active{outline:2px solid #087eb8;outline-offset:1px}
+#chainPage .chain-turn{margin:10px 0;padding:13px 15px;border-radius:14px;font-weight:800;line-height:1.5}
+#chainPage .chain-board{gap:5px;padding:9px;border-radius:18px;box-shadow:0 12px 25px #071b2820}
+#chainPage .chain-cell{border-radius:8px;transition:transform .12s ease,background .12s ease}
+#chainPage .chain-cell:not(:disabled):active{transform:scale(.94)}
+#chainPage .chain-board-legend{justify-content:center;line-height:1.6;margin:11px 0}
+#chainPage #chainLobby>.actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:14px}
+#chainPage #chainLobby>.actions .btn{min-height:44px;border-radius:12px}
+#chainPage #chainBackLobby{grid-column:1/-1}
+#chainPage .chain-result{padding:14px;border-radius:14px;line-height:1.5}
+#chainPage .btn:focus-visible,#chainPage .chain-cell:focus-visible{outline:3px solid #087eb8;outline-offset:2px}
+
+/* Small-screen placement: avoid cramped or overflowing game controls. */
+@media(max-width:820px){
+ #homePage .game-list{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #homePage .game-tile{min-height:350px}
+ #homePage .game-tile:last-child{grid-column:1/-1;min-height:320px}
+ #homePage .game-tile:last-child .game-art{height:100px}
+}
+@media(max-width:600px){
+ #homePage.home-page{margin-bottom:26px}
+ #homePage .home-heading{padding:23px 3px 18px}
+ #homePage .home-topline{align-items:flex-start;flex-direction:column;gap:9px}
+ #homePage .home-heading h2{font-size:35px;margin-top:12px}
+ #homePage .game-list{grid-template-columns:1fr;gap:12px}
+ #homePage .game-tile,#homePage .game-tile:last-child{grid-column:auto;min-height:0;padding:19px;border-radius:20px}
+ #homePage .game-art{height:98px;margin:8px 0 10px}
+ #homePage .game-tile p{margin-bottom:16px}
+ #homePage .game-meta{margin-top:11px}
+ #setup,#xoxPage,#chainPage{padding:15px;border-radius:19px}
+ #setup .cardhead,#xoxPage .cardhead,#chainPage .cardhead{align-items:flex-start}
+ #xoxPage .roster{grid-template-columns:1fr}
+ #xoxPage #xoxLobby>.actions{grid-template-columns:1fr 1fr}
+ #xoxPage .xox-board{width:min(100%,340px);gap:7px;padding:8px}
+ #xoxPage .xox-cell{border-radius:12px}
+ #xoxPage #xoxLobby>.actions:last-child{grid-template-columns:1fr 1fr}
+ #chainPage .chain-room-actions{grid-template-columns:1fr 1fr}
+ #chainPage .chain-room-actions .btn{font-size:11px;padding:9px 7px}
+ #chainPage .chain-players{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #chainPage .chain-board{gap:3px;padding:5px;border-radius:13px}
+ #chainPage .chain-cell{border-radius:5px}
+ #chainPage #chainLobby>.actions{grid-template-columns:1fr 1fr}
+}
+@media(max-width:380px){
+ #homePage .game-tile{padding:16px}
+ #setup,#xoxPage,#chainPage{padding:12px}
+ #xoxPage #xoxLobby>.actions:last-child{grid-template-columns:1fr}
+ #chainPage .chain-room-actions{grid-template-columns:1fr}
+ #chainPage .chain-players{grid-template-columns:1fr 1fr}
+}
+@media(prefers-reduced-motion:reduce){
+ #homePage .game-tile,#xoxPage .xox-cell,#chainPage .chain-cell{transition:none}
+ #homePage .game-tile:hover{transform:none}
+}
