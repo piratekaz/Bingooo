@@ -425,3 +425,43 @@ body.booting .hero,body.booting #setup,body.booting .bottom{display:none}body.bo
 
 #chainPage.chain-live #chainLobby>.notice.chain-code-only{font-size:0}
 #chainPage.chain-live #chainLobby>.notice.chain-code-only strong{font-size:13px;letter-spacing:.2em;color:#fff}
+
+
+/* [CHAIN REACTION CLASSIC LOOK] Black board, fine neon-green grid and glossy coloured orbs. */
+#chainPage.chain-live{background:#000}
+#chainPage.chain-live #chainLobby>.chain-game-back{
+ display:inline-flex!important;align-items:center;justify-content:center;align-self:flex-start;
+ flex:0 0 auto;margin:0 0 4px;padding:5px 12px;min-height:32px;
+ border:1px solid #3b8c3b;border-radius:7px;background:#050505;color:#eaffea;
+ font-size:12px;font-weight:750;letter-spacing:.02em;cursor:pointer;
+}
+#chainPage.chain-live #chainLobby>.notice{background:#050505;border-color:#1b6b1b;color:#b8ffb8}
+#chainPage.chain-live .chain-board{
+ background:#000;border:1px solid #00a800;border-radius:0;box-shadow:none;
+ padding:0;gap:0;width:min(96vw,52.8dvh,560px);
+}
+#chainPage.chain-live .chain-cell{
+ background:#000;border:1px solid #008d00;border-radius:0;box-shadow:none;
+ padding:1px;gap:0;
+}
+#chainPage.chain-live .chain-cell.owned{background:#000;border-color:#00a800}
+#chainPage.chain-live .chain-cell .orb{
+ width:clamp(9px,2.5vw,20px);height:clamp(9px,2.5vw,20px);
+ border:1px solid color-mix(in srgb,var(--orb-color) 55%,#000);
+ background:radial-gradient(circle at 32% 27%,color-mix(in srgb,var(--orb-color) 48%,#fff) 0%,var(--orb-color) 38%,color-mix(in srgb,var(--orb-color) 45%,#000) 100%);
+ box-shadow:0 1px 3px #000,inset -2px -3px 5px #0008,inset 2px 2px 3px #ffffff70;
+ animation:chain-orb-pulse 1.35s ease-in-out infinite;
+}
+#chainPage.chain-live .chain-cell .orb:nth-child(2){animation-delay:.14s}
+#chainPage.chain-live .chain-cell .orb:nth-child(3){animation-delay:.28s}
+#chainPage.chain-live .chain-cell .orb:nth-child(4){animation-delay:.42s}
+#chainPage:not(.chain-live) .chain-game-back{
+ display:inline-flex;align-items:center;justify-content:center;margin:0 0 10px;
+ border:1px solid #d8e8ef;border-radius:999px;padding:8px 14px;
+ background:#eff7fa;color:#17232a;font-size:12px;font-weight:800;cursor:pointer;
+}
+@media(max-width:600px){
+ #chainPage.chain-live .chain-board{width:min(96vw,52.8dvh);border-radius:0}
+ #chainPage.chain-live .chain-cell{border-radius:0}
+ #chainPage.chain-live .chain-cell .orb{width:clamp(8px,2.4vw,14px);height:clamp(8px,2.4vw,14px)}
+}
