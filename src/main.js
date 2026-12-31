@@ -45,6 +45,7 @@ function saveChainSession(){localStorage.setItem('bingooo-chain-session',JSON.st
 function renderChain(data){
  if(data){chainRoom=data.room;chainPlayers=data.players||[];chainPlayer=data.player||chainPlayer;}
  if(!chainRoom||!chainPlayer)return;
+ $('chainPage').classList.toggle('chain-playing',chainRoom.status==='playing');
  $('chainSetup').classList.add('hidden');$('chainLobby').classList.remove('hidden');$('chainRoomCode').textContent=chainRoom.code;
  $('chainGameState').textContent=chainRoom.status==='lobby'?'Lobby · '+chainPlayers.length+'/8 players':chainRoom.status==='finished'?'Game finished':'Turn '+chainRoom.turn_number;
  $('chainRound').textContent='Round '+(chainRoom.round_number||1);
