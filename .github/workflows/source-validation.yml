@@ -33,14 +33,14 @@ jobs:
             readFileSync('src/config.js', 'utf8'),
             readFileSync('src/game-logic.js', 'utf8')
           ].join('\n');
-          const ids = [...html.matchAll(/\\bid=["']([^"']+)["']/g)].map(m => m[1]);
+          const ids = [...html.matchAll(/\bid=["']([^"']+)["']/g)].map(m => m[1]);
           const duplicates = ids.filter((id, i) => ids.indexOf(id) !== i);
           const idSet = new Set(ids);
-          const refs = [...js.matchAll(/\\$\\(['"]([^'"]+)['"]\\)/g)].map(m => m[1]);
+          const refs = [...js.matchAll(/\$\(['"]([^'"]+)['"]\)/g)].map(m => m[1]);
           const missing = [...new Set(refs.filter(id => !idSet.has(id)))];
           if (duplicates.length || missing.length) {
             console.error({ duplicates, missing });
             process.exit(1);
           }
-          console.log(`Validated ${ids.length} unique HTML IDs and ${refs.length} JavaScript references.`);
+          console.log(\`Validated \${ids.length} unique HTML IDs and \${refs.length} JavaScript references.\`);
           NODE
