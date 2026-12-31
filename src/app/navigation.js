@@ -1,4 +1,4 @@
-import { $ } from '../config.js';
+import { $ } from '../shared/config.js';
 const setCurrentPage=(page)=>localStorage.setItem('bingooo-current-page',page);
 const showHome=()=>{
  window.BingoooChain?.stopSync();
