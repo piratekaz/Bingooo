@@ -382,7 +382,6 @@ body.booting .hero,body.booting #setup,body.booting .bottom{display:none}body.bo
 }
 #chainPage.chain-live>.back-home,
 #chainPage.chain-live>.cardhead,
-#chainPage.chain-live #chainRoomCode,
 #chainPage.chain-live .chain-room-actions,
 #chainPage.chain-live .chain-meta,
 #chainPage.chain-live .chain-players,
@@ -423,3 +422,6 @@ body.booting .hero,body.booting #setup,body.booting .bottom{display:none}body.bo
  #chainPage.chain-live .chain-cell .orb{width:clamp(6px,2.2vw,12px);height:clamp(6px,2.2vw,12px)}
 }
 @media(prefers-reduced-motion:reduce){#chainPage.chain-live .chain-cell .orb{animation:none}}
+
+#chainPage.chain-live #chainLobby>.notice.chain-code-only{font-size:0}
+#chainPage.chain-live #chainLobby>.notice.chain-code-only strong{font-size:13px;letter-spacing:.2em;color:#fff}
