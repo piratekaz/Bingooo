@@ -371,3 +371,55 @@ body.booting .hero,body.booting #setup,body.booting .bottom{display:none}body.bo
   #chainPage.chain-playing .chain-board{width:min(100%,calc(100vw - 54px));}
 }
 @media(prefers-reduced-motion:reduce){#chainPage .chain-cell{transition:none}}
+
+
+/* [CHAIN REACTION FULLSCREEN + ORB HAPTICS] Keep only the room code and board during play. */
+#chainPage.chain-live{
+ position:fixed;inset:0;z-index:1000;width:100%;max-width:none;height:100vh;height:100dvh;
+ margin:0;padding:10px 12px max(10px,env(safe-area-inset-bottom));
+ border:0;border-radius:0;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;
+ background:radial-gradient(ellipse at 50% 45%,#173b52 0%,#0a1c2a 75%);
+}
+#chainPage.chain-live>.back-home,
+#chainPage.chain-live>.cardhead,
+#chainPage.chain-live #chainRoomCode,
+#chainPage.chain-live .chain-room-actions,
+#chainPage.chain-live .chain-meta,
+#chainPage.chain-live .chain-players,
+#chainPage.chain-live .chain-turn,
+#chainPage.chain-live .chain-board-legend,
+#chainPage.chain-live .chain-result,
+#chainPage.chain-live #chainLobby>.actions{display:none!important}
+#chainPage.chain-live #chainLobby{display:flex;flex:1;min-height:0;width:100%;flex-direction:column;align-items:center;justify-content:flex-start}
+#chainPage.chain-live #chainLobby>.notice{
+ display:flex;flex:0 0 auto;justify-content:center;align-items:center;width:max-content;max-width:100%;
+ margin:0 auto 8px;padding:7px 16px;border:1px solid #6c9ab0;border-radius:999px;
+ background:#102d40;color:#dff7ff;font-size:12px;letter-spacing:.12em;
+}
+#chainPage.chain-live .chain-board{
+ flex:0 1 auto;width:min(94vw,52.8dvh,560px);height:auto;max-height:88dvh;
+ aspect-ratio:6/10;margin:auto;padding:clamp(5px,1.2vw,9px);gap:clamp(3px,.8vw,6px);
+ grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:repeat(10,minmax(0,1fr));
+ border-radius:clamp(12px,2.2vw,20px);
+}
+#chainPage.chain-live .chain-cell{
+ width:100%;height:100%;min-height:0;aspect-ratio:auto;overflow:hidden;
+ border-radius:clamp(5px,1.2vw,10px);gap:clamp(2px,.55vw,5px);
+}
+#chainPage.chain-live .chain-cell .orb{
+ width:clamp(7px,2.1vw,17px);height:clamp(7px,2.1vw,17px);
+ animation:chain-orb-pulse 1.35s ease-in-out infinite;
+}
+#chainPage.chain-live .chain-cell .orb:nth-child(2){animation-delay:.14s}
+#chainPage.chain-live .chain-cell .orb:nth-child(3){animation-delay:.28s}
+#chainPage.chain-live .chain-cell .orb:nth-child(4){animation-delay:.42s}
+@keyframes chain-orb-pulse{0%,100%{transform:scale(.86);filter:brightness(.9)}50%{transform:scale(1.16);filter:brightness(1.45)}}
+#chainPage.chain-live .chain-cell:not(:disabled):active{transform:scale(.92);filter:brightness(1.35)}
+@media(max-width:600px){
+ #chainPage.chain-live{padding: max(8px,env(safe-area-inset-top)) 8px max(8px,env(safe-area-inset-bottom))}
+ #chainPage.chain-live #chainLobby>.notice{margin-bottom:4px;padding:6px 13px;font-size:11px}
+ #chainPage.chain-live .chain-board{width:min(96vw,52.8dvh);max-height:88dvh;padding:5px;gap:3px}
+ #chainPage.chain-live .chain-cell{border-radius:5px}
+ #chainPage.chain-live .chain-cell .orb{width:clamp(6px,2.2vw,12px);height:clamp(6px,2.2vw,12px)}
+}
+@media(prefers-reduced-motion:reduce){#chainPage.chain-live .chain-cell .orb{animation:none}}
