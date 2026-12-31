@@ -31,7 +31,7 @@ function renderChain(data){
  if(!chainRoom||!chainPlayer)return;
  $('chainPage').classList.toggle('chain-playing',chainRoom.status==='playing');
  $('chainPage').classList.toggle('chain-live',chainRoom.status==='playing');
- $('chainSetup').classList.add('hidden');$('chainLobby').classList.remove('hidden');$('chainRoomCode').textContent=chainRoom.code;
+ $('chainSetup').classList.add('hidden');$('chainLobby').classList.remove('hidden');$('chainRoomCode').textContent=chainRoom.code;$('chainRoomCode').parentElement.classList.toggle('chain-code-only',chainRoom.status==='playing');
  $('chainGameState').textContent=chainRoom.status==='lobby'?'Lobby · '+chainPlayers.length+'/8 players':chainRoom.status==='finished'?'Game finished':'Turn '+chainRoom.turn_number;
  $('chainRound').textContent='Round '+(chainRoom.round_number||1);
  const active=chainPlayers.find(p=>p.id===chainRoom.current_turn_player_id);
