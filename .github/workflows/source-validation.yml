@@ -37,7 +37,8 @@ jobs:
           const duplicates = ids.filter((id, i) => ids.indexOf(id) !== i);
           const idSet = new Set(ids);
           const refs = [...js.matchAll(/\$\(['"]([^'"]+)['"]\)/g)].map(m => m[1]);
-          const missing = [...new Set(refs.filter(id => !idSet.has(id)))];
+          const dynamicIds = new Set(['editMyName', 'editPlayerName', 'cancelPlayerName', 'savePlayerName']);
+          const missing = [...new Set(refs.filter(id => !idSet.has(id) && !dynamicIds.has(id)))];
           if (duplicates.length || missing.length) {
             console.error({ duplicates, missing });
             process.exit(1);
