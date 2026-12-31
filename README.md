@@ -1,107 +1,163 @@
-# BINGOO
+# 🎮 Bingooo
 
 <p align="center">
-  <strong>Make every number count.</strong><br />
-  A quick, live multiplayer Bingo game to play with friends.
+  <strong>Play. Compete. Connect.</strong><br />
+  A collection of multiplayer games to enjoy with friends.
 </p>
 
 <p align="center">
-  <a href="https://bingooo-delta.vercel.app/"><strong>PLAY BINGOO →</strong></a>
+  <a href="https://bingooo-delta.vercel.app/">
+    <img src="https://img.shields.io/badge/PLAY%20NOW-Bingooo-00C853?style=for-the-badge" alt="Play Bingooo" />
+  </a>
+  <a href="https://github.com/piratekaz/Bingooo/pulls">
+    <img src="https://img.shields.io/badge/CONTRIBUTE-GitHub-181717?style=for-the-badge&logo=github" alt="Contribute on GitHub" />
+  </a>
+  <a href="https://github.com/piratekaz/Bingooo/issues">
+    <img src="https://img.shields.io/badge/SUPPORT-Get%20Help-2563EB?style=for-the-badge" alt="Get support" />
+  </a>
+</p>
+
+Create a room, invite your friends, and jump into a match. Whether you're competing in Bingo, playing classic XOX, or setting off chain reactions, there's a game for everyone.
+
+<p align="center">
+  <a href="https://bingooo-delta.vercel.app/"><strong>▶ Open Bingooo</strong></a>
   &nbsp; · &nbsp;
-  <a href="#how-to-play">How to play</a>
+  <a href="https://github.com/piratekaz/Bingooo">Source code</a>
   &nbsp; · &nbsp;
-  <a href="#game-rules">Game rules</a>
+  <a href="https://github.com/piratekaz/Bingooo/issues">Report an issue</a>
 </p>
 
 ---
 
-## What is BINGOO?
+## 🕹️ Games
 
-**BINGOO** is an online multiplayer Bingo game where you create a private room, invite friends with a room code, build your own 5×5 card, and race to complete five Bingo lines.
+### 1. Bingo
 
-Create a room, share the code, and play together. No complicated setup.
+A multiplayer number-matching game. Create or join a room, arrange your 5×5 card with numbers 1–25, and take turns calling numbers. Called numbers are marked across the players' cards. Complete five Bingo lines and compete for the top position.
 
-## Highlights
+### 2. XOX (Tic-Tac-Toe)
 
-| Feature | Details |
+The classic two-player strategy game. Take turns placing X and O on the board, plan your moves, and try to complete a line before your opponent.
+
+### 3. Chain Reaction
+
+A multiplayer strategy game played on a grid. Place orbs in cells you own, build them up, and trigger chain reactions that spread to neighbouring cells. Capture your opponents' cells and be the last player remaining.
+
+---
+
+## ✨ Features
+
+- **Multiplayer rooms** — Create or join a game with a room code or invite link.
+- **Play with friends** — Compete together in different game modes.
+- **Live game updates** — Keep game state in sync between players.
+- **Session restoration** — Return to supported active games after refreshing.
+- **Responsive interface** — Play on desktop or mobile.
+- **More games, one place** — Switch between Bingo, XOX, and Chain Reaction.
+
+---
+
+## 🚀 Getting started
+
+### Play online
+
+1. Open [Bingooo](https://bingooo-delta.vercel.app/).
+2. Choose a game.
+3. Create a room or join an existing one.
+4. Share the room code or invite link with your friends.
+5. Start playing.
+
+### Run locally
+
+**Requirements:** Node.js and a Supabase project configured for the application.
+
+1. Clone the repository:
+
+   ```bash
+   git clone https://github.com/piratekaz/Bingooo.git
+   cd Bingooo
+   ```
+
+2. Configure the Supabase settings in the project's shared configuration file:
+
+   `src/shared/config.js`
+
+3. Start a local static web server from the project root. For example, with the VS Code Live Server extension, open `index.html` using **Open with Live Server**.
+
+4. Open the local URL provided by your server.
+
+> Keep Supabase credentials and any private keys out of public commits. Only use the public client configuration intended for browser applications.
+
+---
+
+## 🧩 Tech stack
+
+- **Frontend:** HTML, CSS, JavaScript (ES modules)
+- **Backend:** Supabase
+- **Deployment:** Vercel
+
+---
+
+## 📁 Project structure
+
+The codebase is organized by responsibility. Game modules, shared utilities, navigation, and styles are kept separate to make the project easier to understand and maintain.
+
+| File or folder | Responsibility |
 | --- | --- |
-| Multiplayer | Play with **2–5 players** in one room |
-| Private rooms | Create a room and invite friends with a **6-character code** |
-| Custom cards | Fill your own **5×5 Bingo card** using numbers 1–25 |
-| Live gameplay | Take turns calling numbers |
-| Automatic marking | Called numbers are marked on every player's card |
-| Replay | Get ready and start another round |
+| `app.js` | Browser module entry point |
+| `index.html` | Main page markup and metadata |
+| `styles/main.css` | Shared and responsive styles |
+| `src/main.js` | Application module loader |
+| `src/app/navigation.js` | Navigation and game selection |
+| `src/games/bingo.js` | Bingo game module |
+| `src/games/xox.js` | XOX game module |
+| `src/games/chain-reaction.js` | Chain Reaction game module |
+| `src/shared/api.js` | Supabase API and RPC wrapper |
+| `src/shared/config.js` | Supabase client configuration |
+| `src/shared/game-logic.js` | Shared game utilities |
+| `docs/PROJECT_STRUCTURE.md` | Detailed architecture and maintenance guide |
+| `vercel.json` | Vercel deployment configuration |
 
-## How to play
+For the full directory map and module-loading details, see the **[Project Structure & File Guide](docs/PROJECT_STRUCTURE.md)**.
 
-1. **Create or join a room** — Enter your name and create a room, or join a friend's room using their 6-character code.
-2. **Fill your card** — Place the numbers 1–25 into all 25 spaces on your Bingo card.
-3. **Wait for the host** — Once everyone has completed their card, the host starts the game.
-4. **Call a number** — Take your turn by choosing an uncalled number on your card.
-5. **Watch the cards update** — Every called number is automatically marked for all players.
-6. **Complete five lines** — Be the first to complete five Bingo lines and win the round.
-7. **Play again** — Mark yourself ready for the next round.
+---
 
-## Game rules
+## 🤝 Contributing
 
-- Each room supports **2 to 5 players**.
-- Every card uses the numbers **1 to 25**, with each number appearing once.
-- Players take turns calling numbers.
-- A called number is automatically marked on every player's card.
-- A Bingo line can be horizontal, vertical, or diagonal.
-- The first player to complete **five lines** wins.
-- After a round, players can mark themselves ready. The host can start the next round when everyone is ready.
+Contributions, bug reports, and ideas are welcome.
 
+You can help by:
 
-## Chain Reaction
+- Reporting bugs and suggesting improvements.
+- Fixing issues and improving reliability.
+- Refining game mechanics and multiplayer behaviour.
+- Improving the interface and mobile experience.
+- Building new features or adding games.
 
-A private-room multiplayer strategy game for **2–8 players** on a **9 × 6 grid**. Place one orb per turn in an empty cell or a cell you own. When a cell reaches its critical mass, it explodes and sends one orb to each orthogonal neighbour, converting those cells to the moving player's colour. Chain reactions resolve automatically. Once the first round is complete, players with no remaining orbs are eliminated; the last player with orbs wins.
+### Contribution steps
 
-### Chain Reaction rules
+1. Fork this repository.
+2. Create a branch for your changes.
+3. Make and test your changes.
+4. Commit and push your branch.
+5. Open a pull request with a clear description.
 
-- **Corners:** critical mass 2 (one orb can remain before a burst).
-- **Edges:** critical mass 3 (two orbs can remain before a burst).
-- **Interior:** critical mass 4 (three orbs can remain before a burst).
-- You may only place an orb in an empty cell or one already owned by you.
-- Each move and its full chain reaction are resolved atomically by Supabase, so simultaneous requests cannot overwrite the same board state.
-- Room state is restored from a saved player session; share the 6-character invite code or URL to join.
-- The host starts a match and can start a rematch after the game is finished.
+<a href="https://github.com/piratekaz/Bingooo/pulls"><strong>Submit a contribution →</strong></a>
 
-## Ready to play?
+---
 
-<p align="center">
-  <a href="https://bingooo-delta.vercel.app/"><strong>🎮 Open BINGOO</strong></a><br />
-  Create a room, share your code, and challenge your friends.
-</p>
+## 🛠️ Support
+
+Found a bug or need help? Open an issue on GitHub.
+
+- [Report a bug](https://github.com/piratekaz/Bingooo/issues/new)
+- [Request a feature](https://github.com/piratekaz/Bingooo/issues)
+- [View the source code](https://github.com/piratekaz/Bingooo)
 
 ---
 
 <p align="center">
-  <strong>BINGOO</strong><br />
-  Online Multiplayer Bingo · Play with Friends
+  <strong>Made for fun. Built for everyone.</strong><br />
+  <a href="https://bingooo-delta.vercel.app/">Play Bingooo</a>
+  &nbsp; · &nbsp;
+  <a href="https://github.com/piratekaz/Bingooo">GitHub Repository</a>
 </p>
-
-
----
-
-## Repository structure
-
-The codebase is organized by responsibility. Game logic, shared utilities, navigation, and styles live in separate files.
-
-| Label | File | Purpose |
-| --- | --- | --- |
-| `[ENTRY]` | `app.js` | Browser module entry point |
-| `[UI]` | `index.html` | Main page markup and metadata |
-| `[STYLE]` | `styles/main.css` | Shared and responsive styles |
-| `[BOOT]` | `src/main.js` | Application module loader |
-| `[NAV]` | `src/app/navigation.js` | Navigation and game selection |
-| `[GAME]` | `src/games/bingo.js` | Bingo game module |
-| `[GAME]` | `src/games/xox.js` | Tic-Tac-Toe game module |
-| `[GAME]` | `src/games/chain-reaction.js` | Chain Reaction game module |
-| `[API]` | `src/shared/api.js` | Supabase RPC wrapper |
-| `[CONFIG]` | `src/shared/config.js` | Supabase client configuration |
-| `[LOGIC]` | `src/shared/game-logic.js` | Shared game utilities |
-| `[DOC]` | `docs/PROJECT_STRUCTURE.md` | Full directory map and maintenance guide |
-| `[DEPLOY]` | `vercel.json` | Deployment headers and security policy |
-
-See **[Project Structure & File Guide](docs/PROJECT_STRUCTURE.md)** for the full architecture and loading flow.
