@@ -80,3 +80,24 @@ A private-room multiplayer strategy game for **2–8 players** on a **9 × 6 gri
   <strong>BINGOO</strong><br />
   Online Multiplayer Bingo · Play with Friends
 </p>
+
+
+---
+
+## Repository structure
+
+The repository keeps its current runtime file paths so the application continues to load without import or deployment changes.
+
+| Label | File | Purpose |
+| --- | --- | --- |
+| `[DOC]` | `README.md` | Project overview and game documentation |
+| `[UI]` | `index.html` | Main page markup, styles, and metadata |
+| `[ENTRY]` | `app.js` | JavaScript application entry point |
+| `[APP]` | `src/main.js` | Main application and game flows |
+| `[API]` | `src/api.js` | Supabase RPC wrapper |
+| `[CONFIG]` | `src/config.js` | Supabase client configuration and DOM helper |
+| `[LOGIC]` | `src/game-logic.js` | Shared game utility functions |
+| `[DEPLOY]` | `vercel.json` | Vercel headers and security policy |
+| `[DOC]` | `docs/PROJECT_STRUCTURE.md` | Detailed folder map and maintenance guide |
+
+See **[Project Structure & File Guide](docs/PROJECT_STRUCTURE.md)** for the full directory map, application loading flow, and safe maintenance rules.
