@@ -47,6 +47,34 @@
 .chain-room-actions{display:flex;gap:8px;flex-wrap:wrap}
 .chain-result{padding:12px;border-radius:12px;background:#effbdc;border:1px solid #d3ef9c;color:#436e0b;font-weight:900;text-align:center;margin-top:10px}
 @media(max-width:560px){.chain-board{gap:3px;padding:5px}.chain-cell{border-radius:5px}.chain-wrap.card{padding:12px}.chain-room-actions .btn{flex:1}}
+
+/* Chain Reaction: immersive, fixed-ratio game board */
+#chainPage.chain-playing{
+ position:fixed;inset:0;z-index:50;width:100%;height:100vh;height:100dvh;max-width:none;margin:0;
+ padding: max(10px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(10px,env(safe-area-inset-left));
+ border:0;border-radius:0;overflow-y:auto;display:flex;flex-direction:column;gap:8px;background:#fff;
+}
+#chainPage.chain-playing #chainLobby{display:flex;flex:1;min-height:0;flex-direction:column;gap:7px}
+#chainPage.chain-playing .chain-board{
+ width:min(100%,calc((100dvh - 225px)*1.5));max-width:none;aspect-ratio:3/2;height:auto;align-self:center;
+ grid-template-columns:repeat(9,minmax(0,1fr));grid-template-rows:repeat(6,minmax(0,1fr));gap:clamp(2px,.55vmin,6px);padding:clamp(3px,.8vmin,8px);
+}
+#chainPage.chain-playing .chain-cell{aspect-ratio:auto;min-height:0;border-radius:clamp(3px,.65vmin,9px);gap:clamp(1px,.25vmin,3px)}
+#chainPage.chain-playing .chain-cell .orb{width:clamp(5px,2vmin,17px);height:clamp(5px,2vmin,17px)}
+#chainPage.chain-playing .chain-board-legend{display:none}
+#chainPage.chain-playing .chain-players{margin:2px 0;gap:5px;grid-template-columns:repeat(auto-fit,minmax(85px,1fr))}
+#chainPage.chain-playing .chain-player{padding:6px 8px}
+#chainPage.chain-playing .chain-turn{padding:8px 10px}
+#chainPage.chain-playing .chain-meta{margin:2px 0}
+#chainPage.chain-playing .back-home{margin-bottom:0}
+@media(max-width:600px){
+ #chainPage.chain-playing{padding:max(6px,env(safe-area-inset-top)) max(6px,env(safe-area-inset-right)) max(6px,env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left));gap:5px}
+ #chainPage.chain-playing .chain-board{width:min(100%,calc((100dvh - 205px)*1.5));gap:2px;padding:3px}
+ #chainPage.chain-playing .chain-cell{padding:1px;border-radius:3px}
+ #chainPage.chain-playing .chain-players{grid-template-columns:repeat(auto-fit,minmax(72px,1fr))}
+ #chainPage.chain-playing .chain-player{font-size:10px;padding:5px}
+ #chainPage.chain-playing .chain-room-actions .btn{flex:1;padding:8px 9px;font-size:10px}
+}
 </style></head><body class="booting"><main>
 <div class="top"><div class="brand">✦ BINGOO</div><div class="pill">PLAY WITH FRIENDS ↗</div></div>
 <header class="hero" id="siteHero"><h1>Play. <span>Compete. Repeat.</span></h1><p>Quick games, friendly competition. Bring your people and jump in.</p></header>
