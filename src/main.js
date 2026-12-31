@@ -4,8 +4,9 @@ import { rpc as call } from './api.js';
 import { token, newRoomCode, completedLines, esc } from './game-logic.js';
 
 const setCurrentPage=(page)=>localStorage.setItem('bingooo-current-page',page);
-const showHome=()=>{setCurrentPage('home');$('homePage').classList.remove('hidden');$('xoxPage').classList.add('hidden');$('setup').classList.add('hidden');$('game').classList.add('hidden');$('siteHero').classList.remove('hidden');$('seoIntro').classList.remove('hidden');};
+const showHome=()=>{setCurrentPage('home');$('homePage').classList.remove('hidden');$('xoxPage').classList.add('hidden');$('chainPage').classList.add('hidden');$('setup').classList.add('hidden');$('game').classList.add('hidden');$('siteHero').classList.remove('hidden');$('seoIntro').classList.remove('hidden');stopChainSync();};
 $('bingoHome').onclick=showHome;
+$('chainHome').onclick=showHome;$('chainBackLobby').onclick=showHome;
 $('openBingo').onclick=()=>{setCurrentPage('bingo-setup');$('homePage').classList.add('hidden');$('siteHero').classList.add('hidden');$('seoIntro').classList.add('hidden');$('setup').classList.remove('hidden');$('name').focus();};
 $('openXox').onclick=()=>{setCurrentPage('xox-setup');$('homePage').classList.add('hidden');$('siteHero').classList.add('hidden');$('seoIntro').classList.add('hidden');$('xoxPage').classList.remove('hidden');restoreXoxSession();};
 $('xoxHome').onclick=showHome;
