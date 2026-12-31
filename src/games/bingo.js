@@ -1,6 +1,6 @@
-import { $, db } from '../config.js';
-import { rpc as call } from '../api.js';
-import { token, newRoomCode, completedLines, esc } from '../game-logic.js';
+import { $, db } from '../shared/config.js';
+import { rpc as call } from '../shared/api.js';
+import { token, newRoomCode, completedLines, esc } from '../shared/game-logic.js';
 const setCurrentPage=(page)=>localStorage.setItem('bingooo-current-page',page);
 let room=null,player=null,hostToken=null,playerToken=null,roomPollTimer=null,roomRealtimeChannel=null,players=[],busy=false,fillMode=false,fillCard=[],resultDismissed=false,lastRankSignature='';
 const say=(m,err=false)=>{$('status').textContent=m;$('status').className='status'+(err?' error':'')};
