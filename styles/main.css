@@ -100,3 +100,78 @@ body.booting .hero,body.booting #setup,body.booting .bottom{display:none}body.bo
 .xox-wrap{max-width:520px;margin:0 auto}.xox-status{text-align:center;font-weight:850;font-size:16px;margin:12px}.back-home{margin-bottom:14px}
 @media(max-width:600px){.game-list{grid-template-columns:1fr;gap:12px}.game-tile{min-height:300px;padding:21px}.home-heading{padding:22px 3px 18px}.home-heading h2{font-size:34px}.game-art{height:105px}.bingo-preview{grid-template-columns:repeat(5,30px);gap:4px}.bingo-preview span{width:30px;height:30px}.xox-preview{grid-template-columns:repeat(3,43px);gap:6px}.xox-preview span{width:43px;height:43px}}
 @media(prefers-reduced-motion:reduce){.game-tile{transition:none}.game-tile:hover{transform:none}}
+
+/* [BINGO UI POLISH] Clear hierarchy, balanced spacing, and touch-friendly controls. */
+#game{display:grid;gap:16px;max-width:900px;margin:0 auto}
+#game>.card{min-width:0;margin:0!important;padding:clamp(16px,2.5vw,26px);border:1px solid #dceaf0;border-radius:24px;box-shadow:0 18px 48px #123f5510}
+#game>.card:first-child{background:linear-gradient(180deg,#fff 0%,#fbfdfe 100%)}
+#game>.card:first-child>.cardhead{align-items:center;gap:16px;margin-bottom:14px}
+#game>.card:first-child>.cardhead>div:first-child{min-width:0}
+#game>.card:first-child>.cardhead h2{font-size:clamp(19px,2.6vw,25px);letter-spacing:-.045em}
+#game>.card:first-child>.cardhead .actions{display:flex;justify-content:flex-end;align-items:center;gap:8px;flex-wrap:wrap}
+#game>.card:first-child>.cardhead .actions .btn{min-height:40px;padding:9px 13px;font-size:11px}
+#game>.card:first-child>.cardhead #exitRoom{background:#fff5f5;border-color:#f1cbd0;color:#b43b4d}
+#game>.card:first-child>.muted{display:block;margin:0 0 16px;padding:10px 13px;border-radius:12px;background:#f1f8fb;color:#56717e}
+#game .lobby{display:block}
+#game .lobby>.card{padding:0;border:0;box-shadow:none;background:transparent}
+#game .lobby>.card>.cardhead{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px}
+#game .lobby>.card>.cardhead h2{font-size:clamp(18px,2.4vw,23px);letter-spacing:-.04em}
+#game #start{min-height:44px;min-width:132px;padding:11px 20px;font-size:12px;box-shadow:0 5px 14px #a5d92b35}
+#game #callInfo{margin:0 0 14px;padding:12px 14px;border-radius:13px;line-height:1.55}
+#game .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 16px}
+#game .stat{padding:12px 14px;border-radius:14px;background:#f5fafc}
+#game .stat b{font-size:clamp(22px,3vw,29px);line-height:1.1;margin-bottom:4px}
+#game .letter-row{max-width:590px;margin:0 auto 9px;gap:8px}
+#game .letter-row span{min-height:42px;border-radius:12px;font-size:16px}
+#game .grid{width:min(100%,590px);margin:0 auto;gap:clamp(6px,1.2vw,10px)}
+#game .cell{border-radius:clamp(10px,1.5vw,16px);background:linear-gradient(145deg,#f5fafc,#edf6fa);border-color:#d7e7ee;font-size:clamp(20px,3.5vw,30px);font-weight:850;box-shadow:inset 0 1px 0 #fff;transition:transform .14s ease,border-color .14s ease,background .14s ease,box-shadow .14s ease}
+#game .cell:not(:disabled):active{transform:scale(.96)}
+#game .cell.marked{background:linear-gradient(145deg,#d8f7a1,#baff35);border-color:#a5df39;box-shadow:0 5px 14px #8fc52d24}
+#game .cell.line-complete{outline:2px solid #087eb8;outline-offset:2px}
+#game .current-label{text-align:center;margin-top:22px;letter-spacing:.18em}
+#game .current{width:86px;height:86px;margin:7px auto 0;border:1px solid #dcecf2;border-radius:22px;background:linear-gradient(145deg,#f5fbfe,#e8f5fa);font-size:clamp(42px,7vw,56px);line-height:1;box-shadow:0 8px 20px #164b600d}
+#game .history{justify-content:center;min-height:34px;margin-top:12px}
+#game .chip{min-width:34px;text-align:center;border-radius:10px;padding:6px 9px}
+#game .boardtools{justify-content:center;text-align:center;margin-top:16px}
+#game>.card:last-child>.cardhead{margin-bottom:12px}
+#game>.card:last-child>.cardhead h2{font-size:18px;letter-spacing:-.035em}
+#game #roster{grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:9px}
+#game .person{min-height:54px;padding:12px 14px;border-radius:14px;background:#f8fbfc}
+#game .person>span:first-child{min-width:0;overflow-wrap:anywhere;font-weight:750}
+#game .tag{text-align:right;white-space:normal;line-height:1.4}
+#game .win{margin-top:16px}
+#game .result-card{padding:clamp(18px,4vw,26px);border-radius:24px}
+#game .result-actions .btn{min-height:44px}
+#game .btn:focus-visible,#game .cell:focus-visible{outline:3px solid #087eb8;outline-offset:3px}
+@media(max-width:720px){
+ #game{gap:12px}
+ #game>.card{padding:15px;border-radius:19px}
+ #game>.card:first-child>.cardhead{display:flex;flex-direction:column;align-items:stretch;gap:12px}
+ #game>.card:first-child>.cardhead .actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%;margin:0}
+ #game>.card:first-child>.cardhead .actions .btn{width:100%;min-height:42px;padding:9px 8px;font-size:10px;white-space:normal}
+ #game>.card:first-child>.cardhead #exitRoom{grid-column:1/-1}
+ #game>.card:first-child>.muted{margin-bottom:14px}
+ #game .lobby>.card>.cardhead{align-items:center}
+ #game #start{min-width:112px;min-height:42px;padding:10px 14px}
+ #game .stats{gap:8px;margin-bottom:13px}
+ #game .stat{padding:10px 11px}
+ #game .letter-row{gap:6px}
+ #game .letter-row span{min-height:36px;border-radius:10px;font-size:14px}
+ #game .grid{gap:6px}
+ #game .cell{border-radius:10px;font-size:clamp(18px,5.8vw,25px)}
+ #game .current{width:72px;height:72px;border-radius:18px}
+ #game #roster{grid-template-columns:1fr}
+ #game .person{align-items:flex-start}
+ #game .tag{max-width:52%}
+}
+@media(max-width:390px){
+ #game>.card{padding:12px}
+ #game .lobby>.card>.cardhead{align-items:flex-start}
+ #game #start{min-width:100px;padding:9px 11px}
+ #game .grid{gap:5px}
+ #game .cell{border-radius:8px}
+ #game .stats{gap:6px}
+}
+@media(prefers-reduced-motion:reduce){
+ #game .cell{transition:none}
+}
