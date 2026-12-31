@@ -53,7 +53,7 @@
       <h3>Chain Reaction</h3>
       <p>Claim cells, trigger explosive cascades, convert opponents’ orbs, and be the last colour standing.</p>
       <button class="btn" id="openChain" type="button">Play Chain Reaction <span aria-hidden="true">↗</span></button>
-      <div class="game-meta"><span>2–8 players</span><span>9 × 6 board</span><span>Real-time</span></div>
+      <div class="game-meta"><span>2–8 players</span><span>10 × 6 board</span><span>Real-time</span></div>
     </article>
     <article class="game-tile xox-tile">
       <div class="game-tile-top"><span class="game-number">02 / HEAD TO HEAD</span><span class="game-status">2 PLAYERS</span></div>
@@ -70,14 +70,14 @@
 <!-- [CHAIN REACTION] Room setup, player list, and game board. -->
 <section id="chainPage" class="card chain-wrap hidden">
   <button class="btn back-home" id="chainHome">← All games</button>
-  <div class="cardhead"><div><h2>Chain Reaction</h2><span class="muted">Classic multiplayer · 2–8 players</span></div><span class="home-tag">9 × 6 GRID</span></div>
+  <div class="cardhead"><div><h2>Chain Reaction</h2><span class="muted">Classic multiplayer · 2–8 players</span></div><span class="home-tag">10 × 6 GRID</span></div>
   <div id="chainSetup">
     <div class="field"><label for="chainName">Your name</label><input id="chainName" maxlength="24" placeholder="Enter your name" autocomplete="nickname"></div>
     <div class="actions"><button class="btn primary" id="chainCreate">Create room</button></div>
     <div class="divider">OR JOIN A ROOM</div>
     <div class="field"><label for="chainCode">Room code</label><input id="chainCode" maxlength="6" placeholder="6-character room code" autocapitalize="characters"></div>
     <button class="btn full" id="chainJoin">Join room</button>
-    <div class="notice">Play with 2–8 players. Corners burst at 2, edges at 3, and interior cells at 4 orbs.</div>
+    <div class="notice">Play with 2–8 players. Corners burst at 2 orbs, edges at 3, and interior cells at 4. The board is 10 rows × 6 columns.</div>
   </div>
   <div id="chainLobby" class="hidden">
     <div class="notice">Room code: <strong id="chainRoomCode"></strong></div>
@@ -85,8 +85,8 @@
     <div class="chain-meta"><span class="muted" id="chainGameState">Waiting for players</span><span class="muted" id="chainRound">Round 1</span></div>
     <div class="chain-players" id="chainPlayers"></div>
     <div class="chain-turn" id="chainTurn">Waiting for players…</div>
-    <div class="chain-board" id="chainBoard" role="grid" aria-label="Chain Reaction 9 by 6 board"></div>
-    <div class="chain-board-legend"><span>Corner: 1 orb</span><span>Edge: 2 orbs</span><span>Interior: 3 orbs</span><span>Tap your own or an empty cell.</span></div>
+    <div class="chain-board" id="chainBoard" role="grid" aria-label="Chain Reaction 10 rows by 6 columns"></div>
+    <div class="chain-board-legend"><span>Corner: 2 orbs</span><span>Edge: 3 orbs</span><span>Interior: 4 orbs</span><span>Tap your own or an empty cell.</span></div>
     <div class="chain-result hidden" id="chainWinner"></div>
     <div class="actions"><button class="btn primary hidden" id="chainStart">Start game</button><button class="btn primary hidden" id="chainNewGame">New game</button><button class="btn" id="chainBackLobby">Back to games</button></div>
   </div>
