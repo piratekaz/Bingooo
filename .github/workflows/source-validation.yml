@@ -44,7 +44,7 @@ jobs:
           for (const root of roots) walk(root);
           for (const file of files) {
             const source = fs.readFileSync(file, 'utf8');
-            const imports = source.matchAll(/(?:from\\s*|import\\s*)['"]([^'"]+)['"]/g);
+            const imports = source.matchAll(/(?:from\s*|import\s*)['"]([^'"]+)['"]/g);
             for (const match of imports) {
               const specifier = match[1];
               if (!specifier.startsWith('.')) continue;
