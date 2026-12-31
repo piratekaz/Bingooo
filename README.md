@@ -6,7 +6,7 @@
 </p>
 
 <p align="center">
-  <a href="https://bingooo-delta.vercel.app/">
+  <a href="https://bingoza.vercel.app/">
     <img src="https://img.shields.io/badge/PLAY%20NOW-Bingooo-00C853?style=for-the-badge" alt="Play Bingooo" />
   </a>
   <a href="https://github.com/piratekaz/Bingooo/pulls">
