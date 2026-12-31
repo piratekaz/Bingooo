@@ -1,6 +1,6 @@
-import { $ } from '../config.js';
-import { rpc as call } from '../api.js';
-import { token, newRoomCode, esc } from '../game-logic.js';
+import { $ } from '../shared/config.js';
+import { rpc as call } from '../shared/api.js';
+import { token, newRoomCode, esc } from '../shared/game-logic.js';
 const setCurrentPage=(page)=>localStorage.setItem('bingooo-current-page',page);
 let chainRoom=null,chainPlayer=null,chainPlayers=[],chainToken=null,chainHostToken=null,chainPoll=null,chainBusy=false;
 const chainSay=(message)=>{$('chainTurn').textContent=message;};
