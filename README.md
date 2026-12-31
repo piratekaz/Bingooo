@@ -86,18 +86,22 @@ A private-room multiplayer strategy game for **2–8 players** on a **9 × 6 gri
 
 ## Repository structure
 
-The repository keeps its current runtime file paths so the application continues to load without import or deployment changes.
+The codebase is organized by responsibility. Game logic, shared utilities, navigation, and styles live in separate files.
 
 | Label | File | Purpose |
 | --- | --- | --- |
-| `[DOC]` | `README.md` | Project overview and game documentation |
-| `[UI]` | `index.html` | Main page markup, styles, and metadata |
-| `[ENTRY]` | `app.js` | JavaScript application entry point |
-| `[APP]` | `src/main.js` | Main application and game flows |
-| `[API]` | `src/api.js` | Supabase RPC wrapper |
-| `[CONFIG]` | `src/config.js` | Supabase client configuration and DOM helper |
-| `[LOGIC]` | `src/game-logic.js` | Shared game utility functions |
-| `[DEPLOY]` | `vercel.json` | Vercel headers and security policy |
-| `[DOC]` | `docs/PROJECT_STRUCTURE.md` | Detailed folder map and maintenance guide |
+| `[ENTRY]` | `app.js` | Browser module entry point |
+| `[UI]` | `index.html` | Main page markup and metadata |
+| `[STYLE]` | `styles/main.css` | Shared and responsive styles |
+| `[BOOT]` | `src/main.js` | Application module loader |
+| `[NAV]` | `src/app/navigation.js` | Navigation and game selection |
+| `[GAME]` | `src/games/bingo.js` | Bingo game module |
+| `[GAME]` | `src/games/xox.js` | Tic-Tac-Toe game module |
+| `[GAME]` | `src/games/chain-reaction.js` | Chain Reaction game module |
+| `[API]` | `src/shared/api.js` | Supabase RPC wrapper |
+| `[CONFIG]` | `src/shared/config.js` | Supabase client configuration |
+| `[LOGIC]` | `src/shared/game-logic.js` | Shared game utilities |
+| `[DOC]` | `docs/PROJECT_STRUCTURE.md` | Full directory map and maintenance guide |
+| `[DEPLOY]` | `vercel.json` | Deployment headers and security policy |
 
-See **[Project Structure & File Guide](docs/PROJECT_STRUCTURE.md)** for the full directory map, application loading flow, and safe maintenance rules.
+See **[Project Structure & File Guide](docs/PROJECT_STRUCTURE.md)** for the full architecture and loading flow.
