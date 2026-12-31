@@ -103,7 +103,6 @@ if(showResults){
  $('resultExit').classList.toggle('hidden',!matchComplete);
 }
 }
-}
 async function beginNameEdit(){const btn=$('editMyName');if(!btn)return;const holder=btn.parentElement;const current=player.display_name||'';holder.innerHTML='<div class="name-editor"><input id="editPlayerName" maxlength="24" value="'+esc(current)+'" aria-label="Edit your name"><button class="btn primary" id="savePlayerName" type="button">Save</button><button class="btn" id="cancelPlayerName" type="button">Cancel</button></div>';const input=$('editPlayerName');input.focus();input.select();$('cancelPlayerName').onclick=()=>render();const save=async()=>{const next=input.value.trim();if(!next)return say('Enter a name first.',true);if(next.length>24)return say('Name must be 24 characters or fewer.',true);$('savePlayerName').disabled=true;try{await call('bingo_update_name',{p_code:room.code,p_player_token:playerToken,p_name:next});localStorage.setItem('bingooo-display-name',next);$('name').value=next;await refresh();say('Name updated for everyone in this room.')}catch(e){$('savePlayerName').disabled=false;say(e.message||'Could not update name.',true)}};$('savePlayerName').onclick=save;input.onkeydown=e=>{if(e.key==='Enter')save();if(e.key==='Escape')render()}}
 function stopRoomSync(){if(roomPollTimer){clearInterval(roomPollTimer);roomPollTimer=null;}if(roomRealtimeChannel){db.removeChannel(roomRealtimeChannel);roomRealtimeChannel=null;}}
 function handleRoomVisibility(){if(document.visibilityState==='visible'&&room?.id)refresh().catch(e=>say(e.message,true));}
