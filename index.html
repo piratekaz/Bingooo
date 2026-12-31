@@ -19,14 +19,18 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <link rel="stylesheet" href="/styles/main.css">
 </head><body class="booting"><main>
+<!-- [HEADER] Brand and top navigation. -->
 <div class="top"><div class="brand">✦ BINGOO</div><div class="pill">PLAY WITH FRIENDS ↗</div></div>
+<!-- [HERO] Landing-page headline and introduction. -->
 <header class="hero" id="siteHero"><h1>Play. <span>Compete. Repeat.</span></h1><p>Quick games, friendly competition. Bring your people and jump in.</p></header>
+<!-- [INTRO] Search and accessibility introduction. -->
 <section class="seo-intro" id="seoIntro" aria-labelledby="about-bingoo">
 <h2 id="about-bingoo">Made for game nights</h2>
 <p>Play free online Bingo with friends, challenge someone to Tic-Tac-Toe, or trigger massive Chain Reaction cascades. Create a private room, share the code, and play together on any device.</p>
 </section>
 
 
+<!-- [ARCADE] Game selection cards. -->
 <section id="homePage" class="home-page" aria-label="Choose a game">
   <div class="home-heading">
     <div class="home-topline"><span class="home-eyebrow">THE BINGOO ARCADE</span><span class="home-tag">3 GAMES · FREE TO PLAY</span></div>
@@ -63,6 +67,7 @@
   <p class="home-footnote">No downloads. Just open a room and play.</p>
 </section>
 
+<!-- [CHAIN REACTION] Room setup, player list, and game board. -->
 <section id="chainPage" class="card chain-wrap hidden">
   <button class="btn back-home" id="chainHome">← All games</button>
   <div class="cardhead"><div><h2>Chain Reaction</h2><span class="muted">Classic multiplayer · 2–8 players</span></div><span class="home-tag">9 × 6 GRID</span></div>
@@ -86,6 +91,7 @@
     <div class="actions"><button class="btn primary hidden" id="chainStart">Start game</button><button class="btn primary hidden" id="chainNewGame">New game</button><button class="btn" id="chainBackLobby">Back to games</button></div>
   </div>
 </section>
+<!-- [TIC-TAC-TOE] Room setup and 3 × 3 board. -->
 <section id="xoxPage" class="card xox-wrap hidden">
   <button class="btn back-home" id="xoxHome">← All games</button>
   <div class="cardhead"><div><h2>Tic-Tac-Toe</h2><span class="muted">Online multiplayer · 2 players</span></div><span class="home-tag">XOX</span></div>
@@ -109,6 +115,7 @@
   </div>
 </section>
 
+<!-- [BINGO SETUP] Create or join a Bingo room. -->
 <section id="setup" class="card setup hidden">
 <button class="btn back-home" id="bingoHome">← All games</button><div class="cardhead"><h2>Start a game</h2><span class="muted">FREE · LIVE ROOMS</span></div>
 <div class="field"><label for="name">Your name</label><input id="name" maxlength="24" placeholder="Enter your name" autocomplete="nickname"></div>
@@ -118,6 +125,7 @@
 <button class="btn full" id="join">Join room</button>
 <div class="notice">Rooms need 2–5 players. The host starts the game once at least 2 players have joined. Maximum 5 players per room.</div>
 </section>
+<!-- [BINGO GAME] Player card, turn information, and room roster. -->
 <section id="game" class="hidden">
 <div class="card" style="margin-bottom:15px"><div class="cardhead"><div><h2>Room <span class="roomcode" id="codeText"></span></h2><div class="muted" id="gameStatus">Waiting for players</div></div><div class="actions" style="margin:0"><button class="btn" id="copyCode">Copy room code</button><button class="btn" id="copyUrl">Copy invite URL</button><button class="btn" id="exitRoom" style="border-color:#74404c;color:#f28b9a">Exit room</button></div></div><div class="muted">Share this code with friends so they can join your room.</div></div>
 <div class="lobby">
@@ -125,7 +133,9 @@
 
 </div>
 <div class="card" style="margin-top:15px"><div class="cardhead"><h2>Players in room</h2><span class="muted" id="roomCount"></span></div><div class="roster" id="roster"></div></div>
-</section><div class="result-overlay" id="resultModal" role="dialog" aria-modal="true" aria-labelledby="resultTitle"><div class="result-card"><h2 id="resultTitle">Game results</h2><div class="result-sub" id="resultMessage"></div><div class="result-list" id="resultList"></div><div class="result-actions"><button class="btn" id="continueGame">Start New Game</button><button class="btn primary" id="restartGame">Restart game</button><button class="btn" id="resultExit">Exit room</button></div></div></div><div class="status" id="status"></div><div class="bottom">NUMBERS <b>1–25</b> · 5 ROWS · 5 COLUMNS · PLAY TO WIN</div></main>
+</section><!-- [BINGO RESULTS] Final ranking and match actions. -->
+<div class="result-overlay" id="resultModal" role="dialog" aria-modal="true" aria-labelledby="resultTitle"><div class="result-card"><h2 id="resultTitle">Game results</h2><div class="result-sub" id="resultMessage"></div><div class="result-list" id="resultList"></div><div class="result-actions"><button class="btn" id="continueGame">Start New Game</button><button class="btn primary" id="restartGame">Restart game</button><button class="btn" id="resultExit">Exit room</button></div></div></div><div class="status" id="status"></div><div class="bottom">NUMBERS <b>1–25</b> · 5 ROWS · 5 COLUMNS · PLAY TO WIN</div></main>
+<!-- [BOOT STATUS] Friendly load and connection failure feedback. -->
 <script>
 (()=>{const showBootError=(message)=>{document.body.classList.remove('booting');const status=document.getElementById('status');if(status){status.textContent=message;status.classList.add('error');}};window.addEventListener('error',event=>{if(document.body.classList.contains('booting'))showBootError('The game could not finish loading. Refresh the page or check your connection.');});window.addEventListener('unhandledrejection',()=>{if(document.body.classList.contains('booting'))showBootError('The game could not connect. Check your connection and refresh.');});setTimeout(()=>{if(document.body.classList.contains('booting'))showBootError('Loading took too long. Refresh the page to try again.');},12000);})();
 </script>
