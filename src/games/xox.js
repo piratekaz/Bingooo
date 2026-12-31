@@ -27,6 +27,16 @@ $('xoxCopyCode').onclick=async()=>{if(!xoxRoom?.code)return;try{await navigator.
 $('xoxCopyUrl').onclick=async()=>{if(!xoxRoom?.code)return;const inviteUrl=new URL('https://bingooo-delta.vercel.app/');inviteUrl.searchParams.set('xox',xoxRoom.code);try{await navigator.clipboard.writeText(inviteUrl.toString());xoxSay('Invite URL copied. Share it with your opponent.')}catch(e){xoxSay('Invite URL: '+inviteUrl.toString())}};
 $('xoxReset').onclick=async()=>{if(!xoxRoom||!xoxPlayer?.is_host||xoxBusy)return;xoxBusy=true;try{renderXox(await call('xox_restart',{p_code:xoxRoom.code,p_player_token:xoxToken}))}catch(e){xoxSay(e.message||'Could not restart game.')}finally{xoxBusy=false}};
 $('xoxExit').onclick=async()=>{if(!xoxRoom||!xoxToken)return;try{await call('xox_exit',{p_code:xoxRoom.code,p_player_token:xoxToken})}catch(e){}if(xoxPoll)clearInterval(xoxPoll);xoxPoll=null;xoxRoom=null;xoxPlayer=null;xoxToken=null;localStorage.removeItem('bingooo-xox-session');setCurrentPage('xox-setup');$('xoxLobby').classList.add('hidden');$('xoxSetup').classList.remove('hidden');xoxSay('You left the room.')};
+$('openXox').onclick=()=>{
+ window.BingoooChain?.stopSync();
+ setCurrentPage('xox-setup');
+ $('homePage').classList.add('hidden');
+ $('siteHero').classList.add('hidden');
+ $('seoIntro').classList.add('hidden');
+ $('xoxPage').classList.remove('hidden');
+ restoreXoxSession();
+};
+
 window.BingoooXox={
  stopPolling:stopXoxPolling,
  restoreSession:restoreXoxSession,
