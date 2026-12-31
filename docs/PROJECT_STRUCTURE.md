@@ -1,58 +1,79 @@
-# Repository Structure & File Guide
+# BINGOO — Repository Structure & File Guide
 
-This document describes the current BINGOO repository layout. It is documentation only: application files, imports, runtime paths, and game behaviour are intentionally unchanged.
+This guide describes the current modular codebase. Runtime responsibilities are separated by feature while keeping the existing browser entry point and Vercel configuration in place.
 
-## Repository map
+## Directory map
 
 ```text
 Bingooo/
-├── README.md                 # [DOC] Project overview, features, rules, and quick start
-├── index.html                # [UI] Main HTML document, page markup, and application styles
-├── app.js                    # [ENTRY] Browser module entry point; loads src/main.js
-├── vercel.json               # [DEPLOY] Vercel response headers and security policy
+├── app.js                         # [ENTRY] Browser module entry point
+├── index.html                     # [UI] Page markup, metadata, and game containers
+├── styles/
+│   └── main.css                   # [STYLE] Global, arcade, Bingo, XOX, and Chain Reaction styles
 ├── src/
-│   ├── main.js               # [APP] UI events, navigation, game state, and multiplayer flows
-│   ├── api.js                # [API] Supabase RPC request wrapper
-│   ├── config.js             # [CONFIG] Supabase client setup and DOM helper
-│   └── game-logic.js         # [LOGIC] Shared tokens, room codes, Bingo line checks, and escaping
-└── docs/
-    └── PROJECT_STRUCTURE.md  # [DOC] This repository map and file responsibility guide
+│   ├── main.js                    # [BOOT] Imports and starts application modules
+│   ├── app/
+│   │   └── navigation.js          # [NAV] Home navigation and game selection
+│   ├── games/
+│   │   ├── bingo.js               # [GAME] Bingo state, UI, room flow, and session restore
+│   │   ├── xox.js                 # [GAME] Tic-Tac-Toe state, UI, and multiplayer flow
+│   │   └── chain-reaction.js      # [GAME] Chain Reaction state, UI, and multiplayer flow
+│   └── shared/
+│       ├── api.js                 # [API] Supabase RPC wrapper
+│       ├── config.js              # [CONFIG] Supabase client and DOM helper
+│       └── game-logic.js          # [LOGIC] Shared tokens, room codes, Bingo lines, and escaping
+├── docs/
+│   └── PROJECT_STRUCTURE.md       # [DOC] This guide
+├── README.md                      # [DOC] Public project and gameplay documentation
+└── vercel.json                    # [DEPLOY] Hosting headers and security policy
 ```
 
 ## File responsibilities
 
 | Label | File | Responsibility |
 | --- | --- | --- |
-| DOC | `README.md` | Public project documentation and game instructions |
-| UI | `index.html` | HTML layout, CSS, metadata, and page elements |
-| ENTRY | `app.js` | Starts the JavaScript application |
-| APP | `src/main.js` | Coordinates Bingo, Tic-Tac-Toe, and Chain Reaction interfaces and flows |
-| API | `src/api.js` | Sends Supabase RPC calls and forwards errors |
-| CONFIG | `src/config.js` | Creates the Supabase client and exposes the DOM lookup helper |
-| LOGIC | `src/game-logic.js` | Shared game utility functions |
-| DEPLOY | `vercel.json` | Hosting response headers and security configuration |
+| ENTRY | `app.js` | Loads the JavaScript application entry module |
+| UI | `index.html` | Holds page metadata, semantic markup, game containers, and script/style references |
+| STYLE | `styles/main.css` | Holds all extracted CSS, including responsive and game-specific styles |
+| BOOT | `src/main.js` | Imports the navigation and game modules |
+| NAV | `src/app/navigation.js` | Controls home navigation and switching between game setup pages |
+| GAME | `src/games/bingo.js` | Bingo UI, room state, card setup, turns, results, and reconnect logic |
+| GAME | `src/games/xox.js` | Tic-Tac-Toe room creation, joining, turns, polling, and reconnect logic |
+| GAME | `src/games/chain-reaction.js` | Chain Reaction room, board rendering, moves, turn sync, and reconnect logic |
+| API | `src/shared/api.js` | Central Supabase RPC wrapper |
+| CONFIG | `src/shared/config.js` | Supabase client configuration and DOM lookup helper |
+| LOGIC | `src/shared/game-logic.js` | Reusable game utility functions |
+| DOC | `README.md`, `docs/` | Project and maintenance documentation |
+| DEPLOY | `vercel.json` | Vercel response headers and security settings |
 
-## Application flow
+## Application loading flow
 
-1. Vercel serves `index.html` and its referenced assets.
-2. `index.html` loads `app.js` as an ES module.
+1. Vercel serves `index.html`.
+2. `index.html` loads `styles/main.css` and `app.js`.
 3. `app.js` imports `src/main.js`.
-4. `src/main.js` imports the shared API, configuration, and game-logic modules.
-5. Multiplayer operations are sent through `src/api.js` to Supabase RPC functions.
+4. `src/main.js` loads the navigation module and the three game modules.
+5. Each game module imports shared configuration, API, and logic functions from `src/shared/`.
+6. Multiplayer requests pass through `src/shared/api.js` to Supabase RPC functions.
 
-## Why the source paths remain in place
+## Module boundaries
 
-The current HTML and JavaScript module imports refer to these exact paths. Moving source files or renaming them would require changing import paths or deployment configuration. To honour the no-code-change requirement, the existing runtime files remain where they are. Documentation is grouped under `docs/` instead.
+- **Navigation** handles game selection and returning to the home page.
+- **Game modules** own their game-specific state, rendering, events, and multiplayer actions.
+- **Shared modules** provide common Supabase setup, RPC access, and reusable logic.
+- **Styles** are kept outside HTML and JavaScript.
+- **Documentation** belongs under `docs/`.
 
-## Safe maintenance rules
+## Maintenance rules
 
-- Keep `app.js` at the repository root; it is the HTML entry point.
-- Keep `index.html` at the repository root; it is the current Vercel page entry.
-- Keep the `src/` module paths unchanged unless import references are deliberately updated and tested.
-- Keep `vercel.json` at the root so Vercel can detect the deployment configuration.
-- Put future architecture notes, QA reports, database documentation, and maintenance guides under `docs/`.
-- Do not put secrets or private service-role keys in browser files. The browser configuration should contain only a publishable/anon key protected by appropriate Supabase policies.
+- Keep `app.js` and `index.html` at the repository root; they are the current hosting entry points.
+- Keep the stylesheet reference in `index.html` aligned with `styles/main.css`.
+- Keep game-specific behaviour inside the matching file under `src/games/`.
+- Put reusable functions in `src/shared/`; avoid copying shared helpers into game modules.
+- Keep cross-game navigation in `src/app/navigation.js`.
+- Keep Supabase browser configuration limited to a publishable/anon key. Never add a service-role key to browser code.
+- When adding a game, create a dedicated module under `src/games/` and register it in `src/main.js`.
+- After structural changes, run the repository source-validation workflow and verify all three games, invite links, refresh restoration, and mobile layouts.
 
-## Change scope
+## Refactor scope
 
-This structure pass adds documentation and labels only. It does not edit application logic, HTML, CSS, Supabase functions, or deployment settings.
+The source was separated into modules and the inline styles were moved to an external stylesheet. The existing game UI and Supabase RPC contracts were retained; this refactor is intended to change organization, not gameplay rules.
