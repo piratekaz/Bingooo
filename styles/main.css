@@ -465,3 +465,31 @@ body.booting .hero,body.booting #setup,body.booting .bottom{display:none}body.bo
  #chainPage.chain-live .chain-cell{border-radius:0}
  #chainPage.chain-live .chain-cell .orb{width:clamp(8px,2.4vw,14px);height:clamp(8px,2.4vw,14px)}
 }
+
+
+/* [CHAIN ORB DETAIL] Larger, overlapping glossy spheres like the classic Chain Reaction board. */
+#chainPage.chain-live .chain-cell{
+ display:flex;flex-wrap:wrap;align-content:center;align-items:center;justify-content:center;
+ column-gap:0;row-gap:0;padding:2px;overflow:visible;
+}
+#chainPage.chain-live .chain-cell .orb{
+ display:block;position:relative;flex:0 0 auto;
+ width:clamp(17px,4.6vw,27px);height:clamp(17px,4.6vw,27px);
+ margin:0 -5px 0 0;border-radius:50%;
+ border:1px solid color-mix(in srgb,var(--orb-color) 55%,#000);
+ background:
+  radial-gradient(ellipse at 29% 22%,#ffffffb8 0%,#ffffff55 9%,transparent 24%),
+  radial-gradient(circle at 34% 28%,color-mix(in srgb,var(--orb-color) 52%,#fff) 0%,var(--orb-color) 43%,color-mix(in srgb,var(--orb-color) 55%,#000) 82%,#050505 100%);
+ box-shadow:
+  inset 2px 2px 4px #ffffff65,
+  inset -3px -4px 6px #0009,
+  0 1px 3px #000,
+  0 0 3px color-mix(in srgb,var(--orb-color) 45%,transparent);
+}
+#chainPage.chain-live .chain-cell .orb:nth-child(1){z-index:1}
+#chainPage.chain-live .chain-cell .orb:nth-child(2){z-index:2;transform:translate(1px,2px)}
+#chainPage.chain-live .chain-cell .orb:nth-child(3){z-index:3;transform:translate(-1px,-1px)}
+#chainPage.chain-live .chain-cell .orb:nth-child(4){z-index:4;transform:translate(1px,1px)}
+@media(max-width:600px){
+ #chainPage.chain-live .chain-cell .orb{width:clamp(16px,5vw,24px);height:clamp(16px,5vw,24px);margin-right:-5px}
+}
