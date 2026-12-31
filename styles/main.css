@@ -302,3 +302,72 @@ body.booting .hero,body.booting #setup,body.booting .bottom{display:none}body.bo
  #homePage .game-tile,#xoxPage .xox-cell,#chainPage .chain-cell{transition:none}
  #homePage .game-tile:hover{transform:none}
 }
+
+
+/* [CHAIN REACTION VERTICAL BOARD] Ten rows, six columns, with a scroll-friendly play layout. */
+#chainPage .chain-board{
+  display:grid;
+  grid-template-columns:repeat(6,minmax(0,1fr));
+  grid-template-rows:repeat(10,minmax(0,1fr));
+  grid-auto-flow:row;
+  width:min(100%,390px);
+  aspect-ratio:6/10;
+  margin:16px auto;
+  gap:clamp(3px,1vw,6px);
+  padding:clamp(5px,1.5vw,9px);
+  background:linear-gradient(145deg,#102b40,#173e59);
+  border:1px solid #315a72;
+  border-radius:20px;
+}
+#chainPage .chain-cell{
+  width:100%;
+  min-width:0;
+  min-height:0;
+  aspect-ratio:1;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:3px;
+  padding:2px;
+  border:1px solid #d4e5ed30;
+  border-radius:clamp(5px,1.5vw,10px);
+  background:linear-gradient(145deg,#21445b,#17374d);
+  box-shadow:inset 0 1px 0 #ffffff12,0 2px 5px #06152140;
+}
+#chainPage .chain-cell:disabled{opacity:1}
+#chainPage .chain-cell:not(:disabled){cursor:pointer}
+#chainPage .chain-cell.owned{background:color-mix(in srgb,var(--orb-color) 20%,#17374d);border-color:color-mix(in srgb,var(--orb-color) 58%,#17374d)}
+#chainPage .chain-cell .orb{
+  width:clamp(6px,1.8vw,13px);
+  height:clamp(6px,1.8vw,13px);
+  flex:0 0 auto;
+  border-radius:50%;
+  background:var(--orb-color);
+  box-shadow:0 0 8px color-mix(in srgb,var(--orb-color) 55%,transparent),inset 0 1px 2px #ffffffa8;
+}
+#chainPage.chain-playing{
+  position:relative;
+  display:block;
+  width:100%;
+  max-width:900px;
+  min-height:0;
+  height:auto;
+  overflow:visible;
+  padding:clamp(12px,2.5vw,24px);
+}
+#chainPage.chain-playing .chain-board{
+  width:min(100%,390px);
+  height:auto;
+  aspect-ratio:6/10;
+  margin:14px auto;
+}
+#chainPage.chain-playing .chain-players{grid-template-columns:repeat(auto-fit,minmax(110px,1fr));}
+#chainPage.chain-playing .chain-board-legend{display:flex;flex-wrap:wrap;gap:8px;}
+@media(max-width:600px){
+  #chainPage .chain-board{width:min(100%,min(390px,calc(100vw - 54px)));gap:3px;padding:5px;border-radius:14px;}
+  #chainPage .chain-cell{border-radius:5px;}
+  #chainPage .chain-cell .orb{width:clamp(5px,2vw,10px);height:clamp(5px,2vw,10px);}
+  #chainPage.chain-playing{padding:12px;}
+  #chainPage.chain-playing .chain-board{width:min(100%,calc(100vw - 54px));}
+}
+@media(prefers-reduced-motion:reduce){#chainPage .chain-cell{transition:none}}
