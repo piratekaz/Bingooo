@@ -1,0 +1,46 @@
+name: Source validation
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check JavaScript syntax
+        shell: bash
+        run: |
+          set -euo pipefail
+          while IFS= read -r file; do
+            echo "Checking $file"
+            node --input-type=module --check < "$file"
+          done < <(find src -maxdepth 1 -type f -name '*.js' | sort)
+          node --input-type=module --check < app.js
+      - name: Check HTML IDs used by JavaScript
+        run: |
+          node --input-type=module <<'NODE'
+          import { readFileSync } from 'node:fs';
+          const html = readFileSync('index.html', 'utf8');
+          const js = [
+            readFileSync('src/main.js', 'utf8'),
+            readFileSync('src/api.js', 'utf8'),
+            readFileSync('src/config.js', 'utf8'),
+            readFileSync('src/game-logic.js', 'utf8')
+          ].join('\n');
+          const ids = [...html.matchAll(/\\bid=["']([^"']+)["']/g)].map(m => m[1]);
+          const duplicates = ids.filter((id, i) => ids.indexOf(id) !== i);
+          const idSet = new Set(ids);
+          const refs = [...js.matchAll(/\\$\\(['"]([^'"]+)['"]\\)/g)].map(m => m[1]);
+          const missing = [...new Set(refs.filter(id => !idSet.has(id)))];
+          if (duplicates.length || missing.length) {
+            console.error({ duplicates, missing });
+            process.exit(1);
+          }
+          console.log(`Validated ${ids.length} unique HTML IDs and ${refs.length} JavaScript references.`);
+          NODE
