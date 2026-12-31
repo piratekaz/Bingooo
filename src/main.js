@@ -4,10 +4,10 @@ import { rpc as call } from './api.js';
 import { token, newRoomCode, completedLines, esc } from './game-logic.js';
 
 const setCurrentPage=(page)=>localStorage.setItem('bingooo-current-page',page);
-const showHome=()=>{if(chainPoll)clearInterval(chainPoll);chainPoll=null;setCurrentPage('home');$('homePage').classList.remove('hidden');$('xoxPage').classList.add('hidden');$('chainPage').classList.add('hidden');$('setup').classList.add('hidden');$('game').classList.add('hidden');$('siteHero').classList.remove('hidden');$('seoIntro').classList.remove('hidden');};
+const showHome=()=>{if(chainPoll)clearInterval(chainPoll);chainPoll=null;if(xoxPoll)clearInterval(xoxPoll);xoxPoll=null;setCurrentPage('home');$('homePage').classList.remove('hidden');$('xoxPage').classList.add('hidden');$('chainPage').classList.add('hidden');$('setup').classList.add('hidden');$('game').classList.add('hidden');$('siteHero').classList.remove('hidden');$('seoIntro').classList.remove('hidden');};
 $('bingoHome').onclick=showHome;$('chainHome').onclick=showHome;$('chainBackLobby').onclick=showHome;
-$('openBingo').onclick=()=>{setCurrentPage('bingo-setup');$('homePage').classList.add('hidden');$('siteHero').classList.add('hidden');$('seoIntro').classList.add('hidden');$('setup').classList.remove('hidden');$('name').focus();};
-$('openXox').onclick=()=>{setCurrentPage('xox-setup');$('homePage').classList.add('hidden');$('siteHero').classList.add('hidden');$('seoIntro').classList.add('hidden');$('xoxPage').classList.remove('hidden');restoreXoxSession();};
+$('openBingo').onclick=()=>{stopChainSync();if(xoxPoll)clearInterval(xoxPoll);xoxPoll=null;setCurrentPage('bingo-setup');$('homePage').classList.add('hidden');$('siteHero').classList.add('hidden');$('seoIntro').classList.add('hidden');$('setup').classList.remove('hidden');$('name').focus();};
+$('openXox').onclick=()=>{stopChainSync();setCurrentPage('xox-setup');$('homePage').classList.add('hidden');$('siteHero').classList.add('hidden');$('seoIntro').classList.add('hidden');$('xoxPage').classList.remove('hidden');restoreXoxSession();};
 $('xoxHome').onclick=showHome;
 let xoxRoom=null,xoxPlayer=null,xoxToken=null,xoxPoll=null,xoxBusy=false;
 const xoxSay=(message)=>{$('xoxStatus').textContent=message;};
@@ -38,7 +38,7 @@ $('xoxExit').onclick=async()=>{if(!xoxRoom||!xoxToken)return;try{await call('xox
 
 let chainRoom=null,chainPlayer=null,chainPlayers=[],chainToken=null,chainHostToken=null,chainPoll=null,chainBusy=false;
 const chainSay=(message)=>{$('chainTurn').textContent=message;};
-const chainRpc=(fn,args)=>call(fn,args);
+const chainRpc=(fn,args)=>new Promise((resolve,reject)=>{const timer=setTimeout(()=>reject(new Error('Chain Reaction request timed out. Check your connection and retry.')),15000);call(fn,args).then(value=>{clearTimeout(timer);resolve(value);},error=>{clearTimeout(timer);reject(error);});});
 function stopChainSync(){if(chainPoll){clearInterval(chainPoll);chainPoll=null;}}
 function showChainPage(setup=false){setCurrentPage(setup?'chain-setup':'chain-game');$('homePage').classList.add('hidden');$('siteHero').classList.add('hidden');$('seoIntro').classList.add('hidden');$('setup').classList.add('hidden');$('game').classList.add('hidden');$('xoxPage').classList.add('hidden');$('chainPage').classList.remove('hidden');$('chainSetup').classList.toggle('hidden',!setup);$('chainLobby').classList.toggle('hidden',setup);}
 function saveChainSession(){localStorage.setItem('bingooo-chain-session',JSON.stringify({code:chainRoom.code,playerToken:chainToken,hostToken:chainHostToken,name:chainPlayer.display_name}));}
@@ -67,7 +67,7 @@ async function startChainGame(){if(!chainRoom||!chainPlayer?.is_host||chainBusy)
 async function newChainGame(){if(!chainRoom||!chainPlayer?.is_host||chainBusy)return;chainBusy=true;try{renderChain(await chainRpc('chain_new_game',{p_code:chainRoom.code,p_host_token:chainHostToken}));saveChainSession();}catch(e){chainSay(e.message||'Could not start a new game.');}finally{chainBusy=false;renderChain();}}
 async function exitChainRoom(){if(chainBusy||!chainRoom||!chainPlayer)return;chainBusy=true;try{await chainRpc('chain_exit_room',{p_code:chainRoom.code,p_player_token:chainToken,p_host_token:chainHostToken});stopChainSync();localStorage.removeItem('bingooo-chain-session');chainRoom=null;chainPlayer=null;chainPlayers=[];chainToken=null;chainHostToken=null;showHome();}catch(e){chainSay(e.message||'Could not exit room.');}finally{chainBusy=false;}}
 async function restoreChainSession(saved){chainToken=saved.playerToken;chainHostToken=saved.hostToken||null;showChainPage(false);chainSay('Reconnecting to room…');try{renderChain(await chainRpc('chain_snapshot',{p_code:saved.code,p_player_token:chainToken}));saveChainSession();startChainSync();}catch(e){chainSay('Could not reconnect: '+(e.message||'room unavailable'));}}
-$('openChain').onclick=()=>{showChainPage(true);$('chainName').value=localStorage.getItem('bingooo-display-name')||'';const saved=JSON.parse(localStorage.getItem('bingooo-chain-session')||'null');if(saved?.code&&saved?.playerToken)restoreChainSession(saved);};
+$('openChain').onclick=()=>{if(xoxPoll)clearInterval(xoxPoll);xoxPoll=null;showChainPage(true);$('chainName').value=localStorage.getItem('bingooo-display-name')||'';const saved=JSON.parse(localStorage.getItem('bingooo-chain-session')||'null');if(saved?.code&&saved?.playerToken)restoreChainSession(saved);};
 $('chainCreate').onclick=createChainRoom;$('chainJoin').onclick=joinChainRoom;$('chainStart').onclick=startChainGame;$('chainNewGame').onclick=newChainGame;$('chainExit').onclick=()=>{if(confirm(chainPlayer?.is_host?'Exit and close this room for everyone?':'Exit this room?'))exitChainRoom();};
 $('chainCopyCode').onclick=async()=>{if(!chainRoom)return;try{await navigator.clipboard.writeText(chainRoom.code);chainSay('Room code copied: '+chainRoom.code);}catch{chainSay('Room code: '+chainRoom.code);}};
 $('chainCopyUrl').onclick=async()=>{if(!chainRoom)return;const url=new URL(location.href);url.search='';url.searchParams.set('chain',chainRoom.code);try{await navigator.clipboard.writeText(url.toString());chainSay('Invite link copied.');}catch{chainSay(url.toString());}};
