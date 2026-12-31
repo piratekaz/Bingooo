@@ -97,30 +97,6 @@ A multiplayer strategy game played on a grid. Place orbs in cells you own, build
 
 ---
 
-## 📁 Project structure
-
-The codebase is organized by responsibility. Game modules, shared utilities, navigation, and styles are kept separate to make the project easier to understand and maintain.
-
-| File or folder | Responsibility |
-| --- | --- |
-| `app.js` | Browser module entry point |
-| `index.html` | Main page markup and metadata |
-| `styles/main.css` | Shared and responsive styles |
-| `src/main.js` | Application module loader |
-| `src/app/navigation.js` | Navigation and game selection |
-| `src/games/bingo.js` | Bingo game module |
-| `src/games/xox.js` | XOX game module |
-| `src/games/chain-reaction.js` | Chain Reaction game module |
-| `src/shared/api.js` | Supabase API and RPC wrapper |
-| `src/shared/config.js` | Supabase client configuration |
-| `src/shared/game-logic.js` | Shared game utilities |
-| `docs/PROJECT_STRUCTURE.md` | Detailed architecture and maintenance guide |
-| `vercel.json` | Vercel deployment configuration |
-
-For the full directory map and module-loading details, see the **[Project Structure & File Guide](docs/PROJECT_STRUCTURE.md)**.
-
----
-
 ## 🤝 Contributing
 
 Contributions, bug reports, and ideas are welcome.
