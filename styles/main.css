@@ -493,3 +493,38 @@ body.booting .hero,body.booting #setup,body.booting .bottom{display:none}body.bo
 @media(max-width:600px){
  #chainPage.chain-live .chain-cell .orb{width:clamp(16px,5vw,24px);height:clamp(16px,5vw,24px);margin-right:-5px}
 }
+
+
+/* [CHAIN RESPONSIVE FIT] Scale the full 6 × 10 board to the available viewport in portrait and landscape. */
+#chainPage.chain-live #chainLobby{
+ min-height:0;height:100%;width:100%;overflow:hidden;
+}
+#chainPage.chain-live .chain-board{
+ box-sizing:border-box;
+ flex:0 1 auto;
+ height:min(82dvh,calc(100dvh - 82px));
+ width:auto;
+ max-width:calc(100vw - 16px);
+ max-height:calc(100dvh - 82px);
+ aspect-ratio:6 / 10;
+ margin:auto;
+}
+#chainPage.chain-live .chain-cell{
+ min-width:0;min-height:0;width:100%;height:100%;
+}
+@media(max-width:600px){
+ #chainPage.chain-live .chain-board{
+  height:min(82dvh,calc(100dvh - 78px));
+  width:auto;max-width:calc(100vw - 16px);
+  max-height:calc(100dvh - 78px);
+ }
+}
+@media(orientation:landscape) and (max-height:600px){
+ #chainPage.chain-live{padding-top:max(4px,env(safe-area-inset-top));padding-bottom:max(4px,env(safe-area-inset-bottom))}
+ #chainPage.chain-live #chainLobby>.chain-game-back{min-height:26px;padding:2px 9px;margin-bottom:2px}
+ #chainPage.chain-live #chainLobby>.notice{padding:3px 10px;margin-bottom:2px}
+ #chainPage.chain-live .chain-board{
+  height:calc(100dvh - 48px);max-height:calc(100dvh - 48px);
+  width:auto;max-width:calc(100vw - 12px);margin:auto;
+ }
+}
