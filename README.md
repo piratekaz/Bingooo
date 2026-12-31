@@ -52,6 +52,21 @@ Create a room, share the code, and play together. No complicated setup.
 - The first player to complete **five lines** wins.
 - After a round, players can mark themselves ready. The host can start the next round when everyone is ready.
 
+
+## Chain Reaction
+
+A private-room multiplayer strategy game for **2–8 players** on a **9 × 6 grid**. Place one orb per turn in an empty cell or a cell you own. When a cell reaches its critical mass, it explodes and sends one orb to each orthogonal neighbour, converting those cells to the moving player's colour. Chain reactions resolve automatically. Once the first round is complete, players with no remaining orbs are eliminated; the last player with orbs wins.
+
+### Chain Reaction rules
+
+- **Corners:** critical mass 2 (one orb can remain before a burst).
+- **Edges:** critical mass 3 (two orbs can remain before a burst).
+- **Interior:** critical mass 4 (three orbs can remain before a burst).
+- You may only place an orb in an empty cell or one already owned by you.
+- Each move and its full chain reaction are resolved atomically by Supabase, so simultaneous requests cannot overwrite the same board state.
+- Room state is restored from a saved player session; share the 6-character invite code or URL to join.
+- The host starts a match and can start a rematch after the game is finished.
+
 ## Ready to play?
 
 <p align="center">
